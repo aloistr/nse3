@@ -13,7 +13,7 @@ Napi::Value sweph_fixstar2_mag(const Napi::CallbackInfo& info) {
 	double mag;
 	char serr [AS_MAXCH] = "";
 	char star [AS_MAXCH];
-	strcpy(star, info[0].As<Napi::String>().Utf8Value().c_str());
+	sweph_string_buffer(info[0], star);
 	int32 flag = swe_fixstar2_mag(
 		star,
 		&mag,

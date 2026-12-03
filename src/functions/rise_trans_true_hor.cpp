@@ -15,6 +15,7 @@ constexpr std::pair<int, const char*> args[] = {
 
 Napi::Value sweph_rise_trans_true_hor(const Napi::CallbackInfo& info) {
 	Napi::Env env = info.Env();
+	char star[AS_MAXCH];
 	if(!sweph_type_check(args, info)) {
 		return env.Null();
 	}
@@ -28,7 +29,7 @@ Napi::Value sweph_rise_trans_true_hor(const Napi::CallbackInfo& info) {
 	int32 flag = swe_rise_trans_true_hor(
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
-		info[2].IsString() ? (char*)info[2].As<Napi::String>().Utf8Value().c_str() : NULL,
+		sweph_string_buffer(info[2], star),
 		info[3].As<Napi::Number>().Int32Value(),
 		info[4].As<Napi::Number>().Int32Value(),
 		geopos,

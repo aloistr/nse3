@@ -15,7 +15,7 @@ Napi::Value sweph_helio_cross_ut(const Napi::CallbackInfo& info) {
 		return env.Null();
 	}
 	char serr [AS_MAXCH] = "";
-	double jd_cross;
+	double jd_cross = 0;
 	int32 flag = swe_helio_cross_ut(
 		info[0].As<Napi::Number>().Int32Value(),
 		info[1].As<Napi::Number>().DoubleValue(),

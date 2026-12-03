@@ -85,7 +85,9 @@ Napi::Value sweph_sidtime(const Napi::CallbackInfo& info);
 Napi::Value sweph_sidtime0(const Napi::CallbackInfo& info);
 Napi::Value sweph_cotrans(const Napi::CallbackInfo& info);
 Napi::Value sweph_cotrans_sp(const Napi::CallbackInfo& info);
+Napi::Value sweph_deg_midp(const Napi::CallbackInfo& info);
 Napi::Value sweph_degnorm(const Napi::CallbackInfo& info);
+Napi::Value sweph_rad_midp(const Napi::CallbackInfo& info);
 Napi::Value sweph_radnorm(const Napi::CallbackInfo& info);
 Napi::Value sweph_csnorm(const Napi::CallbackInfo& info);
 Napi::Value sweph_split_deg(const Napi::CallbackInfo& info);
@@ -94,8 +96,6 @@ Napi::Value sweph_difcs2n(const Napi::CallbackInfo& info);
 Napi::Value sweph_difdegn(const Napi::CallbackInfo& info);
 Napi::Value sweph_difdeg2n(const Napi::CallbackInfo& info);
 Napi::Value sweph_difrad2n(const Napi::CallbackInfo& info);
-Napi::Value sweph_deg_midp(const Napi::CallbackInfo& info);
-Napi::Value sweph_rad_midp(const Napi::CallbackInfo& info);
 Napi::Value sweph_csroundsec(const Napi::CallbackInfo& info);
 Napi::Value sweph_d2l(const Napi::CallbackInfo& info);
 Napi::Value sweph_day_of_week(const Napi::CallbackInfo& info);
@@ -115,6 +115,7 @@ bool sweph_is_type(int type, Napi::Value data);
 bool sweph_type_check(const std::pair<int, const char*> types[], const Napi::CallbackInfo& info);
 bool sweph_double_array_converter(double *target, int size, Napi::Value data);
 Napi::Array sweph_js_array_converter(double *src, int size, Napi::Env env);
+char *sweph_string_buffer(Napi::Value data, char *buf);
 
 enum TYPES {
 	NUMBER,

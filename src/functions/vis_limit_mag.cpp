@@ -12,6 +12,7 @@ constexpr std::pair<int, const char*> args[] = {
 
 Napi::Value sweph_vis_limit_mag(const Napi::CallbackInfo& info) {
 	Napi::Env env = info.Env();
+	char star[AS_MAXCH];
 	if(!sweph_type_check(args, info)) {
 		return env.Null();
 	}
@@ -37,7 +38,7 @@ Napi::Value sweph_vis_limit_mag(const Napi::CallbackInfo& info) {
 		dgeo,
 		datm,
 		dobs,
-		(char*)info[4].As<Napi::String>().Utf8Value().c_str(),
+		sweph_string_buffer(info[4], star),
 		info[5].As<Napi::Number>().Int32Value(),
 		ret,
 		serr

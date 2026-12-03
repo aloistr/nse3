@@ -85,7 +85,7 @@ exports.SE_NASCMC = 8;
 
 exports.SEFLG_JPLEPH = 1;
 exports.SEFLG_SWIEPH = 2;
-exports.SEFLG_MOSEPH = 4;
+exports.SEFLG_MOSEPH = exports.SEFLG_SWIEPH; // the Moshier ephemeris was removed in SE3; defined only so that old programs still work
 
 exports.SEFLG_HELCTR = 8;
 exports.SEFLG_TRUEPOS = 16;
@@ -219,6 +219,7 @@ exports.SE_BIT_ASTRO_TWILIGHT = 4096;
 exports.SE_BIT_FIXED_DISC_SIZE = 16384;
 exports.SE_BIT_FORCE_SLOW_METHOD = 32768;
 exports.SE_BIT_HINDU_RISING = exports.SE_BIT_DISC_CENTER | exports.SE_BIT_NO_REFRACTION | exports.SE_BIT_GEOCTR_NO_ECL_LAT;
+exports.SE_BIT_ASTROLOGICAL_RISING = exports.SE_BIT_DISC_CENTER | exports.SE_BIT_NO_REFRACTION;
 
 exports.SE_ECL2HOR = 0;
 exports.SE_EQU2HOR = 1;
@@ -229,7 +230,6 @@ exports.SE_TRUE_TO_APP = 0;
 exports.SE_APP_TO_TRUE = 1;
 
 exports.SE_DE_NUMBER = 441;
-exports.SE3_DE_NUMBER = 441;
 exports.SE_FNAME_DE200 = "de200.eph";
 exports.SE_FNAME_DE403 = "de403.eph";
 exports.SE_FNAME_DE404 = "de404.eph";
@@ -238,7 +238,6 @@ exports.SE_FNAME_DE406 = "de406.eph";
 exports.SE_FNAME_DE431 = "de431.eph";
 exports.SE_FNAME_DE441 = "de441.eph";
 exports.SE_FNAME_DFT = exports.SE_FNAME_DE441;
-exports.SE_FNAME_DFT3 = exports.SE_FNAME_DE441;
 exports.SE_STARFILE_OLD = "fixstars.cat";
 exports.SE_STARFILE = "sefstars.txt";
 exports.SE_ASTNAMFILE = "seasnam.txt";
@@ -299,7 +298,6 @@ exports.SE_TIDAL_STEPHENSON_2016 = -25.85;
 exports.SE_TIDAL_STEPHENSON_2020 = -25.82;
 exports.SE_TIDAL_DEFAULT = exports.SE_TIDAL_DE441;
 exports.SE_TIDAL_AUTOMATIC = 999999;
-exports.SE_TIDAL_MOSEPH = exports.SE_TIDAL_DE404;
 exports.SE_TIDAL_SWIEPH = exports.SE_TIDAL_DEFAULT;
 exports.SE_TIDAL_JPLEPH = exports.SE_TIDAL_DEFAULT;
 
@@ -315,7 +313,7 @@ exports.SE_MODEL_JPLHORA_MODE = 6;
 exports.SE_MODEL_SIDT = 7;
 exports.NSE_MODELS = 8;
 
-exports.SEMOD_NPREC = 11;
+exports.SEMOD_NPREC = 12;
 exports.SEMOD_PREC_IAU_1976 = 1;
 exports.SEMOD_PREC_LASKAR_1986 = 2;
 exports.SEMOD_PREC_WILL_EPS_LASK = 3;
@@ -327,8 +325,9 @@ exports.SEMOD_PREC_IAU_2006 = 8;
 exports.SEMOD_PREC_VONDRAK_2011 = 9;
 exports.SEMOD_PREC_OWEN_1990 = 10;
 exports.SEMOD_PREC_NEWCOMB = 11;
-exports.SEMOD_PREC_DEFAULT = exports.SEMOD_PREC_VONDRAK_2011;
-exports.SEMOD_PREC_DEFAULT_SHORT = exports.SEMOD_PREC_VONDRAK_2011;
+exports.SEMOD_PREC_VONDRAK_OWEN = 12;
+exports.SEMOD_PREC_DEFAULT = exports.SEMOD_PREC_VONDRAK_OWEN;
+exports.SEMOD_PREC_DEFAULT_SHORT = exports.SEMOD_PREC_VONDRAK_OWEN;
 
 exports.SEMOD_NNUT = 5;
 exports.SEMOD_NUT_IAU_1980 = 1;

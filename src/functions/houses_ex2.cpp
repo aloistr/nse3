@@ -14,9 +14,9 @@ Napi::Value sweph_houses_ex2(const Napi::CallbackInfo& info) {
 	if(!sweph_type_check(args, info)) {
 		return env.Null();
 	}
-	double cusps [37];
+	double cusps [37] = {0}; // index as in C: [0] unused, [1] = house 1
 	double points [10];
-	double cspeed [37];
+	double cspeed [37] = {0}; // index as in C: [0] unused, [1] = house 1
 	double pspeed [10];
 	char serr [AS_MAXCH] = "";
 	char sys = info[4].As<Napi::String>().Utf8Value()[0];
@@ -34,9 +34,9 @@ Napi::Value sweph_houses_ex2(const Napi::CallbackInfo& info) {
 	);
 	int g = sys == 'G' && flag == OK ? 37 : 13;
 	Napi::Object data = Napi::Object::New(env);
-	data["houses"] = sweph_js_array_converter(&cusps[1], g-1, env);
+	data["houses"] = sweph_js_array_converter(cusps, g, env);
 	data["points"] = sweph_js_array_converter(points, 8, env);
-	data["housesSpeed"] = sweph_js_array_converter(&cspeed[1], g-1, env);
+	data["housesSpeed"] = sweph_js_array_converter(cspeed, g, env);
 	data["pointsSpeed"] = sweph_js_array_converter(pspeed, 8, env);
 	Napi::Object obj = Napi::Object::New(env);
 	obj["flag"] = flag;

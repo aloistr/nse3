@@ -13,11 +13,11 @@ Napi::Value sweph_houses_armc(const Napi::CallbackInfo& info) {
 	if(!sweph_type_check(args, info)) {
 		return env.Null();
 	}
-	double cusps [37];
-	double points [10];
-	if(info[4].IsNumber()) {
-		points[9] = info[4].As<Napi::Number>().DoubleValue();
-	}
+	double cusps [37] = {0}; // index as in C: [0] unused, [1] = house 1
+	double points [10] = {0};
+	// ascmc[9] = declination of the Sun for house systems I and i;
+	// 99 = not given: the C library uses the declination of its last call (0 if none)
+	points[9] = info[4].IsNumber() ? info[4].As<Napi::Number>().DoubleValue() : 99;
 	char sys = info[3].As<Napi::String>().Utf8Value()[0];
 	int g = sys == 'G' ? 37 : 13;
 	int flag = swe_houses_armc(
@@ -29,7 +29,7 @@ Napi::Value sweph_houses_armc(const Napi::CallbackInfo& info) {
 		points
 	);
 	Napi::Object data = Napi::Object::New(env);
-	data["houses"] = sweph_js_array_converter(&cusps[1], g-1, env);
+	data["houses"] = sweph_js_array_converter(cusps, g, env);
 	data["points"] = sweph_js_array_converter(points, 8, env);
 	Napi::Object obj = Napi::Object::New(env);
 	obj["flag"] = flag;

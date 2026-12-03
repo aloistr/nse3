@@ -22,19 +22,21 @@
 			"target_name": "swisseph",
 			'type': "static_library",
 			"sources": [
-				"swisseph/swecl.c",
-				"swisseph/swedate.c",
-				"swisseph/swehel.c",
-				"swisseph/swehouse.c",
-				"swisseph/swejpl.c",
-				"swisseph/swemmoon.c",
-				"swisseph/swemplan.c",
-				"swisseph/sweph.c",
-				"swisseph/swephlib.c"
+				"swisseph3/swecl.c",
+				"swisseph3/swedate.c",
+				"swisseph3/swehel.c",
+				"swisseph3/swehouse.c",
+				"swisseph3/swejpl.c",
+				"swisseph3/swemmoon.c",
+				"swisseph3/swemplan.c",
+				"swisseph3/sweph.c",
+				"swisseph3/swephlib.c",
+				"swisseph3/sepl_18.c",
+				"swisseph3/sepl_12.c"
 			],
 			"direct_dependent_settings": {
 				"include_dirs": [
-					"swisseph"
+					"swisseph3"
 				]
 			}
 		}

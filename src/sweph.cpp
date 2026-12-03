@@ -81,7 +81,9 @@ Napi::Object Init(Napi::Env env, Napi::Object exports) {
 	exports["sidtime0"] = Napi::Function::New(env, sweph_sidtime0);
 	exports["cotrans"] = Napi::Function::New(env, sweph_cotrans);
 	exports["cotrans_sp"] = Napi::Function::New(env, sweph_cotrans_sp);
+	exports["deg_midp"] = Napi::Function::New(env, sweph_deg_midp);
 	exports["degnorm"] = Napi::Function::New(env, sweph_degnorm);
+	exports["rad_midp"] = Napi::Function::New(env, sweph_rad_midp);
 	exports["radnorm"] = Napi::Function::New(env, sweph_radnorm);
 	exports["split_deg"] = Napi::Function::New(env, sweph_split_deg);
 	exports["csnorm"] = Napi::Function::New(env, sweph_csnorm);
@@ -90,8 +92,6 @@ Napi::Object Init(Napi::Env env, Napi::Object exports) {
 	exports["difcs2n"] = Napi::Function::New(env, sweph_difcs2n);
 	exports["difdeg2n"] = Napi::Function::New(env, sweph_difdeg2n);
 	exports["difrad2n"] = Napi::Function::New(env, sweph_difrad2n);
-	exports["deg_midp"] = Napi::Function::New(env, sweph_deg_midp);
-	exports["rad_midp"] = Napi::Function::New(env, sweph_rad_midp);
 	exports["csroundsec"] = Napi::Function::New(env, sweph_csroundsec);
 	exports["d2l"] = Napi::Function::New(env, sweph_d2l);
 	exports["day_of_week"] = Napi::Function::New(env, sweph_day_of_week);
@@ -153,6 +153,18 @@ Napi::Array sweph_js_array_converter(double *src, int size, Napi::Env env) {
 		array[i] = Napi::Number::New(env, src[i]);
 	}
 	return array;
+}
+
+// Copy a JS string into buf (AS_MAXCH bytes, truncated if longer); NULL if data is not a string.
+// SE functions with a char * star or object name write the full name back into it,
+// so they need a writable buffer of AS_MAXCH bytes.
+char *sweph_string_buffer(Napi::Value data, char *buf) {
+	if(!data.IsString()) {
+		return NULL;
+	}
+	std::string s = data.As<Napi::String>().Utf8Value();
+	snprintf(buf, AS_MAXCH, "%s", s.c_str());
+	return buf;
 }
 
 NODE_API_MODULE(NODE_GYP_MODULE_NAME, Init);

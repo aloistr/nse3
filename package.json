@@ -1,8 +1,9 @@
 {
-	"name": "sweph",
-	"version": "2.10.4",
-	"description": "The definitive Swiss Ephemeris bindings for Node.js",
+	"name": "swisseph3",
+	"version": "0.1.0",
+	"description": "Node.js bindings for Swiss Ephemeris 3 (SE 3.00), based on sweph by Timotej Rojko",
 	"keywords": [
+		"swisseph3",
 		"sweph",
 		"swiss",
 		"ephemeris",
@@ -11,11 +12,11 @@
 		"swisseph",
 		"node"
 	],
-	"homepage": "https://github.com/timotejroiko/sweph",
-	"bugs": "https://github.com/timotejroiko/sweph/issues",
+	"homepage": "https://github.com/aloistr/nse3",
+	"bugs": "https://github.com/aloistr/nse3/issues",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/timotejroiko/sweph.git"
+		"url": "git+https://github.com/aloistr/nse3.git"
 	},
 	"funding": "https://github.com/timotejroiko/sweph?sponsor=1",
 	"license": "(AGPL-3.0-or-later OR LGPL-3.0-or-later)",
@@ -34,7 +35,26 @@
 		"./constants.js",
 		"./prebuilds",
 		"./binding.gyp",
-		"./swisseph",
+		"./swisseph3/swecl.c",
+		"./swisseph3/swedate.c",
+		"./swisseph3/swehel.c",
+		"./swisseph3/swehouse.c",
+		"./swisseph3/swejpl.c",
+		"./swisseph3/swemmoon.c",
+		"./swisseph3/swemplan.c",
+		"./swisseph3/sweph.c",
+		"./swisseph3/swephlib.c",
+		"./swisseph3/sepl_18.c",
+		"./swisseph3/sepl_12.c",
+		"./swisseph3/swedll.h",
+		"./swisseph3/swehouse.h",
+		"./swisseph3/swejpl.h",
+		"./swisseph3/swenut2000a.h",
+		"./swisseph3/sweodef.h",
+		"./swisseph3/swephexp.h",
+		"./swisseph3/sweph.h",
+		"./swisseph3/swephlib.h",
+		"./swisseph3/LICENSE",
 		"./src/functions",
 		"./src/sweph.cpp",
 		"./src/sweph.h"
@@ -42,7 +62,7 @@
 	"scripts": {
 		"preinstall": "node -e \"const { readdirSync, readFileSync, writeFileSync } = require('fs'); const file = readdirSync('./src/functions').map((x,i) => readFileSync('./src/functions/' + x, 'utf8').replace(/args/g, 'args' + i).replace('#include <sweph.h>', '')).reduce((a,b) => a + b, '#include <sweph.h>'); writeFileSync('./src/functions.cpp', file, 'utf8');\"",
 		"rebuild": "node-gyp rebuild && npm run test",
-		"test": "node -e \"const s = require('./'); const c = s.calc(2222222,0,4); console.log('OK')\"",
+		"test": "node -e \"const s = require('./'); const c = s.calc(2222222,0,2); console.log('OK')\"",
 		"install": "node-gyp-build && npm run test",
 		"prebuild": "prebuildify --napi --strip"
 	},
