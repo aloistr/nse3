@@ -1,3 +1,8 @@
+# Build the prebuilt binaries in prebuilds/ and commit them.
+# Runs only in the development repository aloistr/nse3dev; the release
+# repository aloistr/nse3 gets prebuilds/ from there through update_nse3.sh.
+# The SE3 sources come from aloistr/swisseph3 (default branch), checked out
+# into swisseph3/; while that repository is private the checkout fails.
 name: Prebuild
 
 on:
@@ -19,6 +24,7 @@ permissions: {}
 jobs:
   test:
     name: test (${{ matrix.name }})
+    if: github.repository == 'aloistr/nse3dev'
     permissions:
       contents: read
     strategy:
@@ -36,10 +42,15 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: aloistr/swisseph3
+          path: swisseph3
       - run: npm install --build-from-source
 
   build:
     name: ${{ matrix.artifact }}
+    if: github.repository == 'aloistr/nse3dev'
     needs: test
     permissions:
       contents: read
@@ -63,6 +74,10 @@ jobs:
       options: --user root
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: aloistr/swisseph3
+          path: swisseph3
       - run: rm -rf prebuilds/
       - run: npm install --ignore-scripts
       - run: npm run preinstall
@@ -74,6 +89,7 @@ jobs:
           compression-level: 0
 
   commit:
+    if: github.repository == 'aloistr/nse3dev'
     needs: build
     runs-on: ubuntu-latest
     permissions:
