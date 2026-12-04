@@ -5,7 +5,7 @@ import c from "./constants.js";
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const require = createRequire(import.meta.url);
 
-/** @type {Omit<import("sweph"), "constants" | "sweph" | "default">} */
+/** @type {Omit<import("swisseph3"), "constants" | "sweph" | "default">} */
 const s = require("node-gyp-build")(__dirname);
 
 export const sweph = {

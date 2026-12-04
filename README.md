@@ -9,9 +9,7 @@ Based on [sweph](https://github.com/timotejroiko/sweph) by Timotej Rojko, the No
 * Built with Node's N-API
 * Built-in DE441 ephemeris for 1200 CE - 2400 CE, no ephemeris files needed in that range
 
-<!-- TODO: links to the SE3 documentation once it is public -->
-[Official programmer's documentation for the Swiss Ephemeris by Astrodienst AG](https://www.astro.com/swisseph/swephprg.htm)  
-[Official guide for the Swiss Ephemeris by Astrodienst AG](https://www.astro.com/ftp/swisseph/doc/swisseph.htm)  
+[Swiss Ephemeris 3 documentation by Astrodienst AG](https://github.com/aloistr/swisseph3/tree/main/doc): `swephprg3.htm` (programming interface) and `swisseph3.htm` (general documentation)  
 [swisseph3 on GitHub](https://github.com/aloistr/nse3)
 
 ## Installation
@@ -28,13 +26,22 @@ import swe from "swisseph3";
 
 ## Migration from sweph
 
-The functions and their parameters are the same as in sweph; Swiss Ephemeris 3 has the same 107 API functions with the same prototypes as Swiss Ephemeris 2.10.04. One result differs: the house cusps (see below). An application written for sweph can use swisseph3 by installing it under the alias `sweph`:
+The functions and their parameters are the same as in sweph; Swiss Ephemeris 3 has the same 107 API functions with the same prototypes as Swiss Ephemeris 2.10.04. One result differs: the house cusps (see below). To switch an application from sweph to swisseph3, install swisseph3 and change the package name where it is loaded; the variable name can stay:
+
+```js
+const sweph = require("swisseph3");  // was: require("sweph")
+import sweph from "swisseph3";       // was: from "sweph"
+```
+
+sweph and swisseph3 can be installed in the same project, for example to compare results.
+
+If the code cannot be changed, swisseph3 can be installed under the alias `sweph`:
 
 ```
 npm install sweph@npm:swisseph3
 ```
 
-Then `require("sweph")` and `import ... from "sweph"` load swisseph3. The alias applies only to your own project, not to other packages that depend on sweph.
+Then `require("sweph")` and `import ... from "sweph"` load swisseph3. The alias takes the name `sweph` in your project, so the original sweph package cannot be installed there at the same time. The alias applies only to your own project, not to other packages that depend on sweph.
 
 Change of swisseph3 against sweph:
 
@@ -52,13 +59,13 @@ Check the following changes of Swiss Ephemeris 3 before switching:
   * Heliocentric positions (`SEFLG_HELCTR`) include the aberration caused by the motion of the Sun around the barycentre (up to about 0.01 arcsec), as JPL Horizons does; add `SEFLG_NOABERR` to get astrometric positions as in SE2.
   * `fixstar()` returns speeds like `fixstar2()`; the distance speed of fixed stars is computed analytically.
 
-The complete list is in chapter "Changes from version 2.10.03 to version 3.00.00" of the Swiss Ephemeris 3 programmer's documentation.
+The complete list is in chapter 29.3 "Changes from version 2.10.03 to version 3.00.00" of the Swiss Ephemeris 3 programmer's documentation.
 
 ## Versioning
 
-Numbering is 0.x until the first release.
+Numbering is 0.x until the first stable release. Versions 0.0.x are pre-releases: functions and results may still change between versions.
 
-**Current Version: 0.1.0** (Swiss Ephemeris 3.00.00)
+**Current Version: 0.0.1** (pre-release, Swiss Ephemeris 3.00.00)
 
 ## Documentation
 
@@ -72,10 +79,9 @@ Swiss Ephemeris 3 contains a built-in ephemeris from JPL's DE441 for the time ra
 
 For the complete time range of DE441, 13000 BCE - 17000 CE, the planetary ephemeris files are needed. Each file covers 600 years and contains the planets, the Moon and the asteroids Ceres, Pallas, Juno, Vesta, Chiron and Pholus; there are 51 such files, 124 MB in total. Names: `sepl_18.se3` covers 1800 CE - 2400 CE, `seplm06.se3` covers 600 BCE - 0 BCE, and so on.
 
-<!-- TODO: download location of the .se3 files -->
-Download location: to be announced.
+Download location: [folder `ephe` of the Swiss Ephemeris 3 repository](https://github.com/aloistr/swisseph3/tree/main/ephe).
 
-Files for single asteroids (`se*.se1`) and planetary moons (`sepm*.se1`) keep the suffix `.se1`.
+Files for single asteroids (`se*.se1`) and planetary moons (`sepm*.se1`) keep the suffix `.se1`. Swiss Ephemeris 3 reads the same asteroid files as Swiss Ephemeris 2; download them as described in the readme of the [Swiss Ephemeris 2 repository](https://github.com/aloistr/swisseph).
 
 To use the files, download them, store them in some folder, then call `set_ephe_path()` to point the library to that folder. Asteroid files should be placed in `astxxx` subfolders. Files for planetary moons should be placed in a `sat` subfolder.
 
@@ -91,11 +97,9 @@ If you find any inaccuracy or bug in this library, feel free to open an issue or
 
 ## Licensing
 
-<!-- TODO: licensing to be settled with Timotej Rojko before any release -->
-
 The Swiss Ephemeris C library included in this package is made available by Astrodienst AG under a dual licensing system: the GNU Affero General Public License (AGPL) or the Swiss Ephemeris Professional License. See the file `swisseph3/LICENSE`.
 
-The binding code from sweph is licensed under `AGPL-3.0`. If you own a professional license for the Swiss Ephemeris, you may use it under `LGPL-3.0`.
+The binding code of swisseph3 (everything in this package except the Swiss Ephemeris C library in `swisseph3/`) is licensed under `AGPL-3.0`. If you own a professional license for the Swiss Ephemeris, you may use it under `LGPL-3.0`.
 
 ## Copyright
 

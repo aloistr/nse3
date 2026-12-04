@@ -1,6 +1,6 @@
 {
 	"name": "swisseph3",
-	"version": "0.1.0",
+	"version": "0.0.1",
 	"description": "Node.js bindings for Swiss Ephemeris 3 (SE 3.00), based on sweph by Timotej Rojko",
 	"keywords": [
 		"swisseph3",
@@ -18,9 +18,11 @@
 		"type": "git",
 		"url": "git+https://github.com/aloistr/nse3.git"
 	},
-	"funding": "https://github.com/timotejroiko/sweph?sponsor=1",
-	"license": "(AGPL-3.0-or-later OR LGPL-3.0-or-later)",
-	"author": "Timotej Valentin Rojko",
+	"license": "SEE LICENSE IN LICENSE",
+	"author": "Alois Treindl",
+	"contributors": [
+		"Timotej Valentin Rojko"
+	],
 	"exports": {
 		"types": "./index.d.ts",
 		"require": "./index.js",
