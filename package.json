@@ -1,6 +1,6 @@
 {
 	"name": "swisseph3",
-	"version": "0.0.1",
+	"version": "0.0.2",
 	"description": "Node.js bindings for Swiss Ephemeris 3 (SE 3.00), based on sweph by Timotej Rojko",
 	"keywords": [
 		"swisseph3",
@@ -63,9 +63,10 @@
 	],
 	"scripts": {
 		"preinstall": "node -e \"const { readdirSync, readFileSync, writeFileSync } = require('fs'); const file = readdirSync('./src/functions').map((x,i) => readFileSync('./src/functions/' + x, 'utf8').replace(/args/g, 'args' + i).replace('#include <sweph.h>', '')).reduce((a,b) => a + b, '#include <sweph.h>'); writeFileSync('./src/functions.cpp', file, 'utf8');\"",
-		"rebuild": "node-gyp rebuild && npm run test",
-		"test": "node -e \"const s = require('./'); const c = s.calc(2222222,0,2); console.log('OK')\"",
-		"install": "node-gyp-build && npm run test",
+		"rebuild": "node-gyp rebuild && npm run test:load",
+		"test": "node --test --test-reporter=spec test/examples.test.js test/chart_example.test.js test/houses.test.js test/esm.test.mjs",
+		"test:load": "node -e \"const s = require('./'); const c = s.calc(2222222,0,2); console.log('OK')\"",
+		"install": "node-gyp-build && npm run test:load",
 		"prebuild": "prebuildify --napi --strip"
 	},
 	"dependencies": {

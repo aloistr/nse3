@@ -5504,7 +5504,7 @@ export function utc_to_jd(iyear: number, imonth: number, iday: number, ihour: nu
  * ```
  * @example
  * ```
- * console.log(version()); // 3.00.00
+ * console.log(version()); // 3.00.01
  * ```
  */
 export function version(): string;
