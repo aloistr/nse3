@@ -1,21 +1,15 @@
 # Build the prebuilt binaries in prebuilds/ and commit them.
-# Runs only in the development repository aloistr/nse3dev; the release
-# repository aloistr/nse3 gets prebuilds/ from there through update_nse3.sh.
-# The SE3 sources come from aloistr/swisseph3 at the tag in "ref:" of the two
-# checkouts below (keep it equal to the SE3 commit that /home/swe3home is at,
-# which update_nse3.sh pins as the submodule); checked out into swisseph3/.
+# Runs only in the release repository aloistr/nse3 (public: GitHub-hosted
+# runners are free there). The SE3 sources come from the submodule
+# swisseph3 (aloistr/swisseph3), pinned by update_nse3.sh to the SE3 commit
+# that /home/swe3home is at. The development repository is /home/git/nse3dev.git
+# on as80; update_nse3.sh keeps prebuilds/ of the release clone.
 name: Prebuild
 
+# No push trigger: the build runs only when started by hand for a release
+# (gh workflow run prebuild.yml -R aloistr/nse3, or "Run workflow" on GitHub).
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - 'src/**'
-      - 'swisseph3/**'
-      - 'binding.gyp'
-      - '.github/workflows/prebuild.yml'
 
 defaults:
   run:
@@ -26,7 +20,7 @@ permissions: {}
 jobs:
   test:
     name: test (${{ matrix.name }})
-    if: github.repository == 'aloistr/nse3dev'
+    if: github.repository == 'aloistr/nse3'
     permissions:
       contents: read
     strategy:
@@ -44,17 +38,14 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/checkout@v6
         with:
-          repository: aloistr/swisseph3
-          ref: v3.00.01
-          path: swisseph3
+          submodules: true
       - run: npm install --build-from-source
       - run: npm test
 
   build:
     name: ${{ matrix.artifact }}
-    if: github.repository == 'aloistr/nse3dev'
+    if: github.repository == 'aloistr/nse3'
     needs: test
     permissions:
       contents: read
@@ -78,11 +69,8 @@ jobs:
       options: --user root
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/checkout@v6
         with:
-          repository: aloistr/swisseph3
-          ref: v3.00.01
-          path: swisseph3
+          submodules: true
       - run: rm -rf prebuilds/
       - run: npm install --ignore-scripts
       - run: npm run preinstall
@@ -94,7 +82,7 @@ jobs:
           compression-level: 0
 
   commit:
-    if: github.repository == 'aloistr/nse3dev'
+    if: github.repository == 'aloistr/nse3'
     needs: build
     runs-on: ubuntu-latest
     permissions:
