@@ -59,13 +59,13 @@ Check the following changes of Swiss Ephemeris 3 before switching:
   * Heliocentric positions (`SEFLG_HELCTR`) include the aberration caused by the motion of the Sun around the barycentre (up to about 0.01 arcsec), as JPL Horizons does; add `SEFLG_NOABERR` to get astrometric positions as in SE2.
   * `fixstar()` returns speeds like `fixstar2()`; the distance speed of fixed stars is computed analytically.
 
-The complete list is in chapter 29.4 "Changes from version 2.10.03 to version 3.00.00" of the Swiss Ephemeris 3 programmer's documentation.
+The complete list is in chapter 28.6 "Changes from version 2.10.03 to version 3.00.00" of the Swiss Ephemeris 3 programmer's documentation; the changes of the later versions 3.00.01, 3.01.00 and 3.01.01 are in chapters 28.5, 28.4 and 28.3.
 
 ## Versioning
 
 Numbering is 0.x until the first stable release. Versions 0.0.x are pre-releases: functions and results may still change between versions.
 
-**Current Version: 0.0.2** (pre-release, Swiss Ephemeris 3.00.01)
+**Current Version: 0.0.3** (pre-release, Swiss Ephemeris 3.01.01)
 
 ## Documentation
 

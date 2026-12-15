@@ -1,6 +1,6 @@
 {
 	"name": "swisseph3",
-	"version": "0.0.2",
+	"version": "0.0.3",
 	"description": "Node.js bindings for Swiss Ephemeris 3 (SE 3.00), based on sweph by Timotej Rojko",
 	"keywords": [
 		"swisseph3",
