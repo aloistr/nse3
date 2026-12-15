@@ -115,9 +115,9 @@ If you find any inaccuracy or bug in this library, feel free to open an issue or
 
 ## Licensing
 
-The Swiss Ephemeris C library included in this package is made available by Astrodienst AG under a dual licensing system: the GNU Affero General Public License (AGPL) or the Swiss Ephemeris Professional License. See the file `swisseph3/LICENSE`.
+The binding code of swisseph3 (everything in this package except the Swiss Ephemeris C library in `swisseph3/`) is licensed under the same dual license as the Swiss Ephemeris: the GNU Affero General Public License (`AGPL-3.0`) or the Swiss Ephemeris Professional License. To use it under the Swiss Ephemeris Professional License, you must own such a license from Astrodienst AG. See the file `LICENSE`.
 
-The binding code of swisseph3 (everything in this package except the Swiss Ephemeris C library in `swisseph3/`) is licensed under `AGPL-3.0`. If you own a professional license for the Swiss Ephemeris, you may use it under `LGPL-3.0`.
+The Swiss Ephemeris C library included in this package is made available by Astrodienst AG under the same dual license. See the file `swisseph3/LICENSE`.
 
 ## Copyright
 
