@@ -17,7 +17,7 @@ Napi::Value sweph_jdet_to_utc(const Napi::CallbackInfo& info) {
 	int hour;
 	int minute;
 	double second;
-	swe_jdet_to_utc(
+	SWEPH_CALL(jdet_to_utc,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		&year,

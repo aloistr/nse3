@@ -12,7 +12,7 @@ Napi::Value sweph_sidtime0(const Napi::CallbackInfo& info) {
 	if(!sweph_type_check(args, info)) {
 		return env.Null();
 	}
-	double time = swe_sidtime0(
+	double time = SWEPH_CALL(sidtime0,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().DoubleValue(),
 		info[2].As<Napi::Number>().DoubleValue()

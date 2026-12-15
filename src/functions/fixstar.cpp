@@ -16,7 +16,7 @@ Napi::Value sweph_fixstar(const Napi::CallbackInfo& info) {
 	char serr [AS_MAXCH] = "";
 	char star [AS_MAXCH];
 	sweph_string_buffer(info[0], star);
-	int32 flag = swe_fixstar(
+	int32 flag = SWEPH_CALL(fixstar,
 		star,
 		info[1].As<Napi::Number>().DoubleValue(),
 		info[2].As<Napi::Number>().Int32Value(),

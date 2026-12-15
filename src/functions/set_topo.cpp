@@ -11,7 +11,7 @@ void sweph_set_topo(const Napi::CallbackInfo& info) {
 	if(!sweph_type_check(args, info)) {
 		return;
 	}
-	swe_set_topo(
+	SWEPH_CALL(set_topo,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().DoubleValue(),
 		info[2].As<Napi::Number>().DoubleValue()

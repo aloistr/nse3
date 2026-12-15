@@ -23,7 +23,7 @@ Napi::Value sweph_houses_armc_ex2(const Napi::CallbackInfo& info) {
 	char serr [AS_MAXCH] = "";
 	char sys = info[3].As<Napi::String>().Utf8Value()[0];
 	int g = sys == 'G' ? 37 : 13;
-	int flag = swe_houses_armc_ex2(
+	int flag = SWEPH_CALL(houses_armc_ex2,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().DoubleValue(),
 		info[2].As<Napi::Number>().DoubleValue(),

@@ -26,7 +26,7 @@ Napi::Value sweph_azalt(const Napi::CallbackInfo& info) {
 		return env.Null();
 	}
 	double out [3];
-	swe_azalt(
+	SWEPH_CALL(azalt,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		geopos,

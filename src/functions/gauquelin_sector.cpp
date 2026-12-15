@@ -25,7 +25,7 @@ Napi::Value sweph_gauquelin_sector(const Napi::CallbackInfo& info) {
 	}
 	double sect;
 	char serr [AS_MAXCH] = "";
-	int32 flag = swe_gauquelin_sector(
+	int32 flag = SWEPH_CALL(gauquelin_sector,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		sweph_string_buffer(info[2], star),

@@ -1,6 +1,6 @@
 # swisseph3
 
-Node.js bindings for Swiss Ephemeris 3 (SE 3.00) by Astrodienst AG  
+Node.js bindings for Swiss Ephemeris 3 (SE 3.01) by Astrodienst AG  
 Based on [sweph](https://github.com/timotejroiko/sweph) by Timotej Rojko, the Node.js bindings for Swiss Ephemeris 2
 
 * 100% API coverage
@@ -8,6 +8,7 @@ Based on [sweph](https://github.com/timotejroiko/sweph) by Timotej Rojko, the No
 * Built-in intellisense documentation
 * Built with Node's N-API
 * Built-in DE441 ephemeris for 1200 CE - 2400 CE, no ephemeris files needed in that range
+* Contexts: several independent states of the library in one program, each with its own settings
 
 [Swiss Ephemeris 3 documentation by Astrodienst AG](https://github.com/aloistr/swisseph3/tree/main/doc): `swephprg3.htm` (programming interface) and `swisseph3.htm` (general documentation)  
 [swisseph3 on GitHub](https://github.com/aloistr/nse3)
@@ -61,11 +62,28 @@ Check the following changes of Swiss Ephemeris 3 before switching:
 
 The complete list is in chapter 28.6 "Changes from version 2.10.03 to version 3.00.00" of the Swiss Ephemeris 3 programmer's documentation; the changes of the later versions 3.00.01, 3.01.00 and 3.01.01 are in chapters 28.5, 28.4 and 28.3.
 
+## Contexts
+
+Since Swiss Ephemeris 3.01 a program can keep several independent states of the library, called contexts (chapter 20 of the programmer's documentation). Each context has its own settings (ephemeris path, observer position, sidereal mode etc.), its own open files and its own saved results. This helps when one program computes with several settings, e.g. a server that computes for several observers or sidereal modes: with one context per setting, the settings need not be set again before every calculation.
+
+```js
+const { Context, constants } = require("swisseph3");
+
+const lahiri = new Context();
+lahiri.set_ephe_path(null);
+lahiri.set_sid_mode(constants.SE_SIDM_LAHIRI, 0, 0);
+
+const flags = constants.SEFLG_SWIEPH | constants.SEFLG_SIDEREAL;
+const sun = lahiri.calc_ut(2451545, constants.SE_SUN, flags);
+```
+
+Every function that uses the state of the library is a method of `Context`, with the same parameters and results (77 functions). The functions without state, such as `julday()`, `degnorm()` or `house_name()`, are called as before. The module functions keep working as before and are not affected by the settings of a context. A context is freed by the garbage collector; `close()` closes its files and frees its memory at once, after which `set_ephe_path()` must be called again.
+
 ## Versioning
 
-Numbering is 0.x until the first stable release. Versions 0.0.x are pre-releases: functions and results may still change between versions.
+The version is the number of the Swiss Ephemeris release that the package contains. npm does not allow leading zeros, so on npm the version is written without them: swisseph3 3.1.1 contains Swiss Ephemeris 3.01.01. Versions 0.0.1 to 0.0.3 were pre-releases.
 
-**Current Version: 0.0.3** (pre-release, Swiss Ephemeris 3.01.01)
+**Current Version: 3.01.01** (npm 3.1.1, Swiss Ephemeris 3.01.01)
 
 ## Documentation
 
@@ -91,7 +109,7 @@ If you find any inaccuracy or bug in this library, feel free to open an issue or
 
 ## Limitations
 
-* While worker_threads are supported, the underlying C library is single threaded and contains process-wide settings. Functions such as `set_ephe_path()` or `set_sid_mode()` will affect the entire process, including all worker_threads. While you can still use worker_threads as long as you don't change settings from other threads in the middle of calculations, true thread-safe multithreading can only be achieved using child_process.
+* Settings such as `set_ephe_path()`, `set_sid_mode()` or `set_topo()` apply only to the thread that makes them: Swiss Ephemeris 3 keeps its state per thread. Each of the worker_threads therefore has its own settings, and worker_threads can compute at the same time. To use several settings in one thread, use contexts (see above). A context must not be used by two threads at the same time.
 
 * This library is a C/C++ add-on designed for Node.JS only, it will not work in browsers, other JS engines or in any other environment that does not support native C/C++ add-ons made with Node's N-API. Prebuilt binaries are included for supported platforms. If no matching prebuild is available for the target system, installation falls back to a native build and requires the necessary build tools, such as `python`, `make` and `gcc` on Linux, `xcode` on Mac, `visual c++ build tools` on Windows, and/or other equivalent solutions.
 

@@ -33,7 +33,7 @@ Napi::Value sweph_vis_limit_mag(const Napi::CallbackInfo& info) {
 	}
 	char serr [AS_MAXCH] = "";
 	double ret [8];
-	int32 flag = swe_vis_limit_mag(
+	int32 flag = SWEPH_CALL(vis_limit_mag,
 		info[0].As<Napi::Number>().DoubleValue(),
 		dgeo,
 		datm,

@@ -13,7 +13,7 @@ Napi::Value sweph_solcross_ut(const Napi::CallbackInfo& info) {
 		return env.Null();
 	}
 	char serr [AS_MAXCH] = "";
-	double jd_ut = swe_solcross_ut(
+	double jd_ut = SWEPH_CALL(solcross_ut,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().DoubleValue(),
 		info[2].As<Napi::Number>().Int32Value(),

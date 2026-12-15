@@ -24,7 +24,7 @@ Napi::Value sweph_lun_occult_when_loc(const Napi::CallbackInfo& info) {
 	double ret [10];
 	double attr [20];
 	char serr [AS_MAXCH] = "";
-	int32 flag = swe_lun_occult_when_loc(
+	int32 flag = SWEPH_CALL(lun_occult_when_loc,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		sweph_string_buffer(info[2], star),

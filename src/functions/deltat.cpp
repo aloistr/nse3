@@ -10,6 +10,6 @@ Napi::Value sweph_deltat(const Napi::CallbackInfo& info) {
 	if(!sweph_type_check(args, info)) {
 		return env.Null();
 	}
-	double delta = swe_deltat(info[0].As<Napi::Number>().DoubleValue());
+	double delta = SWEPH_CALL(deltat, info[0].As<Napi::Number>().DoubleValue());
 	return Napi::Number::New(env, delta);
 }

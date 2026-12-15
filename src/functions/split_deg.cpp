@@ -16,7 +16,7 @@ Napi::Value sweph_split_deg(const Napi::CallbackInfo& info) {
 	int sec;
 	double fraction;
 	int sign;
-	swe_split_deg(
+	SWEPH_CALL(split_deg,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		&deg,

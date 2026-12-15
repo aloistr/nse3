@@ -14,7 +14,7 @@ Napi::Value sweph_get_orbital_elements(const Napi::CallbackInfo& info) {
 	}
 	double ret [50];
 	char serr [AS_MAXCH] = "";
-	int32 flag = swe_get_orbital_elements(
+	int32 flag = SWEPH_CALL(get_orbital_elements,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		info[2].As<Napi::Number>().Int32Value(),

@@ -13,6 +13,6 @@ Napi::Value sweph_get_astro_models(const Napi::CallbackInfo& info) {
 	}
 	std::string samod = info[0].As<Napi::String>().Utf8Value();
 	char sdet [10000] = "";
-	swe_get_astro_models(samod.data(), sdet, info[1].As<Napi::Number>().Int32Value());
+	SWEPH_CALL(get_astro_models, samod.data(), sdet, info[1].As<Napi::Number>().Int32Value());
 	return Napi::String::New(env, sdet);
 }

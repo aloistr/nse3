@@ -9,6 +9,6 @@ void sweph_set_lapse_rate(const Napi::CallbackInfo& info) {
 	if(!sweph_type_check(args, info)) {
 		return;
 	}
-	swe_set_lapse_rate(info[0].As<Napi::Number>().DoubleValue());
+	SWEPH_CALL(set_lapse_rate, info[0].As<Napi::Number>().DoubleValue());
 	return;
 }

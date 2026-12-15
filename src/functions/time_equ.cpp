@@ -12,7 +12,7 @@ Napi::Value sweph_time_equ(const Napi::CallbackInfo& info) {
 	}
 	double e;
 	char serr [AS_MAXCH] = "";
-	int32 flag = swe_time_equ(
+	int32 flag = SWEPH_CALL(time_equ,
 		info[0].As<Napi::Number>().DoubleValue(),
 		&e,
 		serr

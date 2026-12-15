@@ -15,7 +15,7 @@ Napi::Value sweph_calc_pctr(const Napi::CallbackInfo& info) {
 	}
 	double xx [6];
 	char serr [AS_MAXCH] = "";
-	int32 flag = swe_calc_pctr(
+	int32 flag = SWEPH_CALL(calc_pctr,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		info[2].As<Napi::Number>().Int32Value(),

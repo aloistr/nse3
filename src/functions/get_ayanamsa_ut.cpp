@@ -10,6 +10,6 @@ Napi::Value sweph_get_ayanamsa_ut(const Napi::CallbackInfo& info) {
 	if(!sweph_type_check(args, info)) {
 		return env.Null();
 	}
-	double val = swe_get_ayanamsa_ut(info[0].As<Napi::Number>().DoubleValue());
+	double val = SWEPH_CALL(get_ayanamsa_ut, info[0].As<Napi::Number>().DoubleValue());
 	return Napi::Number::New(env, val);
 }

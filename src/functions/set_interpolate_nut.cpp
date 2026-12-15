@@ -9,6 +9,6 @@ void sweph_set_interpolate_nut(const Napi::CallbackInfo& info) {
 	if(!sweph_type_check(args, info)) {
 		return;
 	}
-	swe_set_interpolate_nut(info[0].As<Napi::Boolean>());
+	SWEPH_CALL(set_interpolate_nut, info[0].As<Napi::Boolean>());
 	return;
 }

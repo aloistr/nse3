@@ -25,7 +25,7 @@ Napi::Value sweph_rise_trans(const Napi::CallbackInfo& info) {
 	}
 	double ret;
 	char serr [AS_MAXCH] = "";
-	int32 flag = swe_rise_trans(
+	int32 flag = SWEPH_CALL(rise_trans,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		sweph_string_buffer(info[2], star),

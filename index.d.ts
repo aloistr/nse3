@@ -5557,6 +5557,211 @@ export function vis_limit_mag(tjdut: number, dgeo: [longitude: number, latitude:
 
 /*
 ┌──────────────────────────────────────────────────┬───────────┬──────────────────────────────────────────────────┐
+│┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼│ Contexts  │┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼│
+└──────────────────────────────────────────────────┴───────────┴──────────────────────────────────────────────────┘
+*/
+
+/**
+ * ### Description
+ * A context: one state of the library, with its own settings (ephemeris path, JPL file, observer position,
+ * sidereal mode, tidal acceleration, Delta T set by the user, astronomical models, interpolation of the nutation,
+ * lapse rate), its own open ephemeris files and its own saved results (Swiss Ephemeris 3.01, manual chapter 20).  
+ * A context is independent of all other contexts and of the state that the module functions use: the settings of one
+ * never change the results of another. Module functions and contexts can be used side by side.  
+ * Use contexts when one program computes with several settings, e.g. a server that computes for several observers or
+ * sidereal modes: with one context per setting, the settings need not be set again before every calculation.  
+ * ### Methods
+ * Every module function that uses the state of the library is also a method of the context, with the same parameters
+ * and results; the method uses the settings of the context. The functions without state (julday(), revjul(),
+ * degnorm(), house_name(), version() etc.) have no method; call them as module functions.  
+ * ### Memory
+ * The context is freed when the object is garbage collected. `close()` closes the files of the context and frees its
+ * memory at once; the context stays usable, but its settings are reset, so call `set_ephe_path()` again before
+ * further calculations with it.  
+ * The garbage collector frees contexts only after the program returns to the event loop: create contexts once and
+ * reuse them, rather than a new one for every calculation.  
+ * A context must not be used by two threads at the same time; with worker_threads, create the contexts in the thread
+ * that uses them.
+ * @example
+ * ```
+ * const flags = constants.SEFLG_SWIEPH | constants.SEFLG_SIDEREAL;
+ * const lahiri = new Context();
+ * lahiri.set_ephe_path(null);
+ * lahiri.set_sid_mode(constants.SE_SIDM_LAHIRI, 0, 0);
+ * const raman = new Context();
+ * raman.set_ephe_path(null);
+ * raman.set_sid_mode(constants.SE_SIDM_RAMAN, 0, 0);
+ * const a = lahiri.calc_ut(2451545, constants.SE_SUN, flags); // 2000-01-01 12:00 UT
+ * if (a.flag === constants.ERR) { throw new Error(a.error); }
+ * const b = raman.calc_ut(2451545, constants.SE_SUN, flags);
+ * if (b.flag === constants.ERR) { throw new Error(b.error); }
+ * console.log(`Sun Lahiri: ${a.data[0]}`); // 256.5156960343219
+ * console.log(`Sun Raman: ${b.data[0]}`); // 257.96199734770414
+ * ```
+ */
+export class Context {
+	/**
+	 * A new context, with the settings that a new thread has; set the ephemeris path first with `set_ephe_path()`
+	 */
+	constructor();
+	/** {@link close}() with the settings of this context */
+	close: typeof close;
+	/** {@link set_delta_t_userdef}() with the settings of this context */
+	set_delta_t_userdef: typeof set_delta_t_userdef;
+	/** {@link set_ephe_path}() with the settings of this context */
+	set_ephe_path: typeof set_ephe_path;
+	/** {@link set_interpolate_nut}() with the settings of this context */
+	set_interpolate_nut: typeof set_interpolate_nut;
+	/** {@link set_jpl_file}() with the settings of this context */
+	set_jpl_file: typeof set_jpl_file;
+	/** {@link set_lapse_rate}() with the settings of this context */
+	set_lapse_rate: typeof set_lapse_rate;
+	/** {@link set_sid_mode}() with the settings of this context */
+	set_sid_mode: typeof set_sid_mode;
+	/** {@link set_astro_models}() with the settings of this context */
+	set_astro_models: typeof set_astro_models;
+	/** {@link set_tid_acc}() with the settings of this context */
+	set_tid_acc: typeof set_tid_acc;
+	/** {@link set_topo}() with the settings of this context */
+	set_topo: typeof set_topo;
+	/** {@link get_denum}() with the settings of this context */
+	get_denum: typeof get_denum;
+	/** {@link get_tid_acc}() with the settings of this context */
+	get_tid_acc: typeof get_tid_acc;
+	/** {@link get_astro_models}() with the settings of this context */
+	get_astro_models: typeof get_astro_models;
+	/** {@link get_planet_name}() with the settings of this context */
+	get_planet_name: typeof get_planet_name;
+	/** {@link get_current_file_data}() with the settings of this context */
+	get_current_file_data: typeof get_current_file_data;
+	/** {@link get_orbital_elements}() with the settings of this context */
+	get_orbital_elements: typeof get_orbital_elements;
+	/** {@link get_ayanamsa}() with the settings of this context */
+	get_ayanamsa: typeof get_ayanamsa;
+	/** {@link get_ayanamsa_ut}() with the settings of this context */
+	get_ayanamsa_ut: typeof get_ayanamsa_ut;
+	/** {@link get_ayanamsa_ex}() with the settings of this context */
+	get_ayanamsa_ex: typeof get_ayanamsa_ex;
+	/** {@link get_ayanamsa_ex_ut}() with the settings of this context */
+	get_ayanamsa_ex_ut: typeof get_ayanamsa_ex_ut;
+	/** {@link calc}() with the settings of this context */
+	calc: typeof calc;
+	/** {@link calc_ut}() with the settings of this context */
+	calc_ut: typeof calc_ut;
+	/** {@link calc_pctr}() with the settings of this context */
+	calc_pctr: typeof calc_pctr;
+	/** {@link fixstar}() with the settings of this context */
+	fixstar: typeof fixstar;
+	/** {@link fixstar_ut}() with the settings of this context */
+	fixstar_ut: typeof fixstar_ut;
+	/** {@link fixstar_mag}() with the settings of this context */
+	fixstar_mag: typeof fixstar_mag;
+	/** {@link fixstar2}() with the settings of this context */
+	fixstar2: typeof fixstar2;
+	/** {@link fixstar2_ut}() with the settings of this context */
+	fixstar2_ut: typeof fixstar2_ut;
+	/** {@link fixstar2_mag}() with the settings of this context */
+	fixstar2_mag: typeof fixstar2_mag;
+	/** {@link nod_aps}() with the settings of this context */
+	nod_aps: typeof nod_aps;
+	/** {@link nod_aps_ut}() with the settings of this context */
+	nod_aps_ut: typeof nod_aps_ut;
+	/** {@link orbit_max_min_true_distance}() with the settings of this context */
+	orbit_max_min_true_distance: typeof orbit_max_min_true_distance;
+	/** {@link sol_eclipse_when_loc}() with the settings of this context */
+	sol_eclipse_when_loc: typeof sol_eclipse_when_loc;
+	/** {@link sol_eclipse_when_glob}() with the settings of this context */
+	sol_eclipse_when_glob: typeof sol_eclipse_when_glob;
+	/** {@link sol_eclipse_how}() with the settings of this context */
+	sol_eclipse_how: typeof sol_eclipse_how;
+	/** {@link sol_eclipse_where}() with the settings of this context */
+	sol_eclipse_where: typeof sol_eclipse_where;
+	/** {@link lun_occult_when_loc}() with the settings of this context */
+	lun_occult_when_loc: typeof lun_occult_when_loc;
+	/** {@link lun_occult_when_glob}() with the settings of this context */
+	lun_occult_when_glob: typeof lun_occult_when_glob;
+	/** {@link lun_occult_where}() with the settings of this context */
+	lun_occult_where: typeof lun_occult_where;
+	/** {@link lun_eclipse_when}() with the settings of this context */
+	lun_eclipse_when: typeof lun_eclipse_when;
+	/** {@link lun_eclipse_when_loc}() with the settings of this context */
+	lun_eclipse_when_loc: typeof lun_eclipse_when_loc;
+	/** {@link lun_eclipse_how}() with the settings of this context */
+	lun_eclipse_how: typeof lun_eclipse_how;
+	/** {@link rise_trans}() with the settings of this context */
+	rise_trans: typeof rise_trans;
+	/** {@link rise_trans_true_hor}() with the settings of this context */
+	rise_trans_true_hor: typeof rise_trans_true_hor;
+	/** {@link pheno}() with the settings of this context */
+	pheno: typeof pheno;
+	/** {@link pheno_ut}() with the settings of this context */
+	pheno_ut: typeof pheno_ut;
+	/** {@link azalt}() with the settings of this context */
+	azalt: typeof azalt;
+	/** {@link azalt_rev}() with the settings of this context */
+	azalt_rev: typeof azalt_rev;
+	/** {@link vis_limit_mag}() with the settings of this context */
+	vis_limit_mag: typeof vis_limit_mag;
+	/** {@link heliacal_ut}() with the settings of this context */
+	heliacal_ut: typeof heliacal_ut;
+	/** {@link heliacal_pheno_ut}() with the settings of this context */
+	heliacal_pheno_ut: typeof heliacal_pheno_ut;
+	/** {@link utc_to_jd}() with the settings of this context */
+	utc_to_jd: typeof utc_to_jd;
+	/** {@link jdet_to_utc}() with the settings of this context */
+	jdet_to_utc: typeof jdet_to_utc;
+	/** {@link jdut1_to_utc}() with the settings of this context */
+	jdut1_to_utc: typeof jdut1_to_utc;
+	/** {@link time_equ}() with the settings of this context */
+	time_equ: typeof time_equ;
+	/** {@link lmt_to_lat}() with the settings of this context */
+	lmt_to_lat: typeof lmt_to_lat;
+	/** {@link lat_to_lmt}() with the settings of this context */
+	lat_to_lmt: typeof lat_to_lmt;
+	/** {@link deltat}() with the settings of this context */
+	deltat: typeof deltat;
+	/** {@link deltat_ex}() with the settings of this context */
+	deltat_ex: typeof deltat_ex;
+	/** {@link houses}() with the settings of this context */
+	houses: typeof houses;
+	/** {@link houses_ex}() with the settings of this context */
+	houses_ex: typeof houses_ex;
+	/** {@link houses_ex2}() with the settings of this context */
+	houses_ex2: typeof houses_ex2;
+	/** {@link houses_armc}() with the settings of this context */
+	houses_armc: typeof houses_armc;
+	/** {@link houses_armc_ex2}() with the settings of this context */
+	houses_armc_ex2: typeof houses_armc_ex2;
+	/** {@link house_pos}() with the settings of this context */
+	house_pos: typeof house_pos;
+	/** {@link gauquelin_sector}() with the settings of this context */
+	gauquelin_sector: typeof gauquelin_sector;
+	/** {@link sidtime}() with the settings of this context */
+	sidtime: typeof sidtime;
+	/** {@link sidtime0}() with the settings of this context */
+	sidtime0: typeof sidtime0;
+	/** {@link split_deg}() with the settings of this context */
+	split_deg: typeof split_deg;
+	/** {@link solcross}() with the settings of this context */
+	solcross: typeof solcross;
+	/** {@link solcross_ut}() with the settings of this context */
+	solcross_ut: typeof solcross_ut;
+	/** {@link mooncross}() with the settings of this context */
+	mooncross: typeof mooncross;
+	/** {@link mooncross_ut}() with the settings of this context */
+	mooncross_ut: typeof mooncross_ut;
+	/** {@link mooncross_node}() with the settings of this context */
+	mooncross_node: typeof mooncross_node;
+	/** {@link mooncross_node_ut}() with the settings of this context */
+	mooncross_node_ut: typeof mooncross_node_ut;
+	/** {@link helio_cross}() with the settings of this context */
+	helio_cross: typeof helio_cross;
+	/** {@link helio_cross_ut}() with the settings of this context */
+	helio_cross_ut: typeof helio_cross_ut;
+}
+
+/*
+┌──────────────────────────────────────────────────┬───────────┬──────────────────────────────────────────────────┐
 │┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼│ Constants │┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼┼│
 └──────────────────────────────────────────────────┴───────────┴──────────────────────────────────────────────────┘
 */

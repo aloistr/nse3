@@ -13,7 +13,7 @@ Napi::Value sweph_get_ayanamsa_ex_ut(const Napi::CallbackInfo& info) {
 	}
 	double aya;
 	char serr [AS_MAXCH] = "";
-	int32 flag = swe_get_ayanamsa_ex_ut(
+	int32 flag = SWEPH_CALL(get_ayanamsa_ex_ut,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		&aya,

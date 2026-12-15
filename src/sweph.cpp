@@ -106,6 +106,7 @@ Napi::Object Init(Napi::Env env, Napi::Object exports) {
 	exports["mooncross_node_ut"] = Napi::Function::New(env, sweph_mooncross_node_ut);
 	exports["helio_cross"] = Napi::Function::New(env, sweph_helio_cross);
 	exports["helio_cross_ut"] = Napi::Function::New(env, sweph_helio_cross_ut);
+	exports["Context"] = sweph_context_class(env);
 	return exports;
 }
 

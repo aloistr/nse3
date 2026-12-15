@@ -20,7 +20,7 @@ Napi::Value sweph_houses_armc(const Napi::CallbackInfo& info) {
 	points[9] = info[4].IsNumber() ? info[4].As<Napi::Number>().DoubleValue() : 99;
 	char sys = info[3].As<Napi::String>().Utf8Value()[0];
 	int g = sys == 'G' ? 37 : 13;
-	int flag = swe_houses_armc(
+	int flag = SWEPH_CALL(houses_armc,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().DoubleValue(),
 		info[2].As<Napi::Number>().DoubleValue(),

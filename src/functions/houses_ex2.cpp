@@ -20,7 +20,7 @@ Napi::Value sweph_houses_ex2(const Napi::CallbackInfo& info) {
 	double pspeed [10];
 	char serr [AS_MAXCH] = "";
 	char sys = info[4].As<Napi::String>().Utf8Value()[0];
-	int flag = swe_houses_ex2(
+	int flag = SWEPH_CALL(houses_ex2,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		info[2].As<Napi::Number>().DoubleValue(),

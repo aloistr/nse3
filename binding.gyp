@@ -4,6 +4,7 @@
 			"target_name": "sweph",
 			"sources": [
 				"src/sweph.cpp",
+				"src/context.cpp",
 				"src/functions.cpp"
 			],
 			"include_dirs": [

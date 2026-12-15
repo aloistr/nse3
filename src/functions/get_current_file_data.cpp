@@ -13,7 +13,7 @@ Napi::Value sweph_get_current_file_data(const Napi::CallbackInfo& info) {
 	double tfstart = 0;
 	double tfend = 0;
 	int denum = 0;
-	const char *path = swe_get_current_file_data(
+	const char *path = SWEPH_CALL(get_current_file_data,
 		info[0].As<Napi::Number>().Int32Value(),
 		&tfstart,
 		&tfend,

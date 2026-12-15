@@ -9,6 +9,6 @@ void sweph_set_delta_t_userdef(const Napi::CallbackInfo& info) {
 	if(!sweph_type_check(args, info)) {
 		return;
 	}
-	swe_set_delta_t_userdef(info[0].As<Napi::Number>().DoubleValue());
+	SWEPH_CALL(set_delta_t_userdef, info[0].As<Napi::Number>().DoubleValue());
 	return;
 }

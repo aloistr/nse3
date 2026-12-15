@@ -12,7 +12,7 @@ Napi::Value sweph_deltat_ex(const Napi::CallbackInfo& info) {
 		return env.Null();
 	}
 	char serr [AS_MAXCH] = "";
-	double delta = swe_deltat_ex(
+	double delta = SWEPH_CALL(deltat_ex,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		serr

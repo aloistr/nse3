@@ -21,7 +21,7 @@ Napi::Value sweph_house_pos(const Napi::CallbackInfo& info) {
 	}
 	char serr [AS_MAXCH] = "";
 	char sys = info[3].As<Napi::String>().Utf8Value()[0];
-	double house = swe_house_pos(
+	double house = SWEPH_CALL(house_pos,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().DoubleValue(),
 		info[2].As<Napi::Number>().DoubleValue(),

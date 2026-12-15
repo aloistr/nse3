@@ -18,7 +18,7 @@ Napi::Value sweph_utc_to_jd(const Napi::CallbackInfo& info) {
 	}
 	double ret [2];
 	char serr [AS_MAXCH] = "";
-	int32 flag = swe_utc_to_jd(
+	int32 flag = SWEPH_CALL(utc_to_jd,
 		info[0].As<Napi::Number>().Int32Value(),
 		info[1].As<Napi::Number>().Int32Value(),
 		info[2].As<Napi::Number>().Int32Value(),

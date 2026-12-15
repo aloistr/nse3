@@ -17,7 +17,7 @@ Napi::Value sweph_houses_ex(const Napi::CallbackInfo& info) {
 	double cusps [37] = {0}; // index as in C: [0] unused, [1] = house 1
 	double points [10];
 	char sys = info[4].As<Napi::String>().Utf8Value()[0];
-	int flag = swe_houses_ex(
+	int flag = SWEPH_CALL(houses_ex,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		info[2].As<Napi::Number>().DoubleValue(),

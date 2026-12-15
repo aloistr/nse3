@@ -11,6 +11,6 @@ void sweph_set_astro_models(const Napi::CallbackInfo& info) {
 		return;
 	}
 	std::string samod = info[0].As<Napi::String>().Utf8Value();
-	swe_set_astro_models(samod.data(), info[1].As<Napi::Number>().Int32Value());
+	SWEPH_CALL(set_astro_models, samod.data(), info[1].As<Napi::Number>().Int32Value());
 	return;
 }

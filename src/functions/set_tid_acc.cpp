@@ -9,6 +9,6 @@ void sweph_set_tid_acc(const Napi::CallbackInfo& info) {
 	if(!sweph_type_check(args, info)) {
 		return;
 	}
-	swe_set_tid_acc(info[0].As<Napi::Number>().DoubleValue());
+	SWEPH_CALL(set_tid_acc, info[0].As<Napi::Number>().DoubleValue());
 	return;
 }

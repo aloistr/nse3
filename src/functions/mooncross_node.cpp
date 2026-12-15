@@ -14,7 +14,7 @@ Napi::Value sweph_mooncross_node(const Napi::CallbackInfo& info) {
 	char serr [AS_MAXCH] = "";
 	double xlon = 0;
 	double xlat = 0;
-	double jd_et = swe_mooncross_node(
+	double jd_et = SWEPH_CALL(mooncross_node,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		&xlon,

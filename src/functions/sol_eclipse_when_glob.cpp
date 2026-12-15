@@ -15,7 +15,7 @@ Napi::Value sweph_sol_eclipse_when_glob(const Napi::CallbackInfo& info) {
 	}
 	double ret [10];
 	char serr [AS_MAXCH] = "";
-	int32 flag = swe_sol_eclipse_when_glob(
+	int32 flag = SWEPH_CALL(sol_eclipse_when_glob,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		info[2].As<Napi::Number>().Int32Value(),

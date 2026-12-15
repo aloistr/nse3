@@ -19,7 +19,7 @@ Napi::Value sweph_lun_eclipse_how(const Napi::CallbackInfo& info) {
 	}
 	double attr [20];
 	char serr [AS_MAXCH] = "";
-	int32 flag = swe_lun_eclipse_how(
+	int32 flag = SWEPH_CALL(lun_eclipse_how,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		geopos,

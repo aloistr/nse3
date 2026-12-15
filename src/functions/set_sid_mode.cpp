@@ -11,7 +11,7 @@ void sweph_set_sid_mode(const Napi::CallbackInfo& info) {
 	if(!sweph_type_check(args, info)) {
 		return;
 	}
-	swe_set_sid_mode(
+	SWEPH_CALL(set_sid_mode,
 		info[0].As<Napi::Number>().Int32Value(),
 		info[1].As<Napi::Number>().DoubleValue(),
 		info[2].As<Napi::Number>().DoubleValue()

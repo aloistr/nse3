@@ -13,7 +13,7 @@ Napi::Value sweph_mooncross(const Napi::CallbackInfo& info) {
 		return env.Null();
 	}
 	char serr [AS_MAXCH] = "";
-	double jd_et = swe_mooncross(
+	double jd_et = SWEPH_CALL(mooncross,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().DoubleValue(),
 		info[2].As<Napi::Number>().Int32Value(),

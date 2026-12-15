@@ -18,7 +18,7 @@ Napi::Value sweph_nod_aps_ut(const Napi::CallbackInfo& info) {
 	double per [6];
 	double aph [6];
 	char serr [AS_MAXCH] = "";
-	int32 flag = swe_nod_aps_ut(
+	int32 flag = SWEPH_CALL(nod_aps_ut,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		info[2].As<Napi::Number>().Int32Value(),

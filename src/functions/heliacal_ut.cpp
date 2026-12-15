@@ -34,7 +34,7 @@ Napi::Value sweph_heliacal_ut(const Napi::CallbackInfo& info) {
 	}
 	char serr [AS_MAXCH] = "";
 	double ret [50];
-	int32 flag = swe_heliacal_ut(
+	int32 flag = SWEPH_CALL(heliacal_ut,
 		info[0].As<Napi::Number>().DoubleValue(),
 		dgeo,
 		datm,

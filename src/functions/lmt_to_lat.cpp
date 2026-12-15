@@ -13,7 +13,7 @@ Napi::Value sweph_lmt_to_lat(const Napi::CallbackInfo& info) {
 	}
 	double conv;
 	char serr [AS_MAXCH] = "";
-	int32 flag = swe_lmt_to_lat(
+	int32 flag = SWEPH_CALL(lmt_to_lat,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().DoubleValue(),
 		&conv,

@@ -14,7 +14,7 @@ Napi::Value sweph_pheno(const Napi::CallbackInfo& info) {
 	}
 	double attr [20];
 	char serr [AS_MAXCH] = "";
-	int32 flag = swe_pheno(
+	int32 flag = SWEPH_CALL(pheno,
 		info[0].As<Napi::Number>().DoubleValue(),
 		info[1].As<Napi::Number>().Int32Value(),
 		info[2].As<Napi::Number>().Int32Value(),

@@ -110,12 +110,21 @@ Napi::Value sweph_mooncross_node(const Napi::CallbackInfo& info);
 Napi::Value sweph_mooncross_node_ut(const Napi::CallbackInfo& info);
 Napi::Value sweph_helio_cross(const Napi::CallbackInfo& info);
 Napi::Value sweph_helio_cross_ut(const Napi::CallbackInfo& info);
+Napi::Function sweph_context_class(Napi::Env env);
 
 bool sweph_is_type(int type, Napi::Value data);
 bool sweph_type_check(const std::pair<int, const char*> types[], const Napi::CallbackInfo& info);
 bool sweph_double_array_converter(double *target, int size, Napi::Value data);
 Napi::Array sweph_js_array_converter(double *src, int size, Napi::Env env);
 char *sweph_string_buffer(Napi::Value data, char *buf);
+
+// Context of the current call (SE 3.01 context API): set by the methods of class
+// Context (src/context.cpp) for the duration of one call, NULL for the module
+// functions. One per thread, as worker_threads run in threads of their own.
+extern thread_local swe_ctx *sweph_ctx;
+// call swe_ctx_fn(sweph_ctx, ...) inside a Context method, else swe_fn(...)
+#define SWEPH_CALL(fn, ...) (sweph_ctx ? swe_ctx_##fn(sweph_ctx, __VA_ARGS__) : swe_##fn(__VA_ARGS__))
+#define SWEPH_CALL0(fn) (sweph_ctx ? swe_ctx_##fn(sweph_ctx) : swe_##fn())
 
 enum TYPES {
 	NUMBER,

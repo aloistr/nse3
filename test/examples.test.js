@@ -48,7 +48,7 @@ function readExamples() {
       state = 0;
     } else if (state === 2) {
       ex.code.push(l.replace(/^\s*\* ?/, ""));
-    } else if ((m = /^export function (\w+)/.exec(l)) !== null) {
+    } else if ((m = /^export (?:function|class) (\w+)/.exec(l)) !== null) {
       unnamed.forEach((e) => { e.name = m[1]; });
       unnamed = [];
     }

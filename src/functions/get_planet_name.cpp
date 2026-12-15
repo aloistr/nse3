@@ -11,7 +11,7 @@ Napi::Value sweph_get_planet_name(const Napi::CallbackInfo& info) {
 		return env.Null();
 	}
 	char planet [AS_MAXCH];
-	swe_get_planet_name(
+	SWEPH_CALL(get_planet_name,
 		info[0].As<Napi::Number>().Int32Value(),
 		planet
 	);
