@@ -3113,7 +3113,7 @@ export function heliacal_pheno_ut(tjd_ut: number, dgeo: [longitude: number, lati
  * const dobs = [36, 1, 0, 0, 0, 0];
  * const result = heliacal_ut(2450722.083333, dgeo, datm, dobs, "venus", constants.SE_HELIACAL_RISING, constants.SEFLG_SWIEPH);
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
- * console.log(`start visibility: ${result.data[0]}`); // 2450833.76418876 (1998-01-20)
+ * console.log(`start visibility: ${result.data[0]}`); // 2450833.7641782844 (1998-01-20)
  * ```
  */
 export function heliacal_ut(tjdstart: number, dgeo: [longitude: number, latitude: number, elevation: number], datm: [pressure: number, temperature: number, humidity: number, meteorological_range: number], dobs: [age: number, sellen_ratio: number, optical_type: number, optical_magnification: number, optical_aperture: number, optical_transmission: number], objectname: string, event_type: number, helflag: number): Heliacal;
@@ -4312,7 +4312,7 @@ export function mooncross(x2cross: number, tjd_et: number, iflag: number): Cross
  * const result = nod_aps_ut(2450722.083333, constants.SE_MARS, flags, constants.SE_NODBIT_MEAN); // 1997-09-30 14:00 UT
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`Ascending node: ${result.data.ascending[0]}`); // 92.20306065265122
- * console.log(`Perihelion: ${result.data.perihelion[0]}`); // 291.25538526409866
+ * console.log(`Perihelion: ${result.data.perihelion[0]}`); // 291.25537813234445
  * ```
  */
 export function nod_aps_ut(tjd_ut: number, ipl: number, iflag: number, method: number): NodAps;
@@ -5504,7 +5504,7 @@ export function utc_to_jd(iyear: number, imonth: number, iday: number, ihour: nu
  * ```
  * @example
  * ```
- * console.log(version()); // 3.01.01
+ * console.log(version()); // 3.02.00
  * ```
  */
 export function version(): string;

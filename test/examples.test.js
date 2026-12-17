@@ -7,7 +7,7 @@
  *
  * Ephemeris files: the folder in the environment variable SE_EPHE_PATH if
  * it is set, else the folder ephe of the Swiss Ephemeris 3 sources in
- * swisseph3/ (sepl_*.se3, sefstars.txt). The library takes SE_EPHE_PATH
+ * swisseph3/ (sepl_*.se3). The library takes SE_EPHE_PATH
  * before the path given to set_ephe_path(). The example of set_jpl_file()
  * needs the JPL file de441.eph, which is not in the repository; it is
  * skipped if that file is not in the ephemeris path.
