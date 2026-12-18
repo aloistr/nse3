@@ -1,0 +1,26 @@
+Julian day (UT): 2450722.083333
+Sun         7 Lib 26'31"
+Moon       25 Vir 18'38"
+Mercury    27 Vir 02'04"
+Venus      21 Sco 15'06"
+Mars        1 Sgr 09'16"
+Jupiter    12 Aqr 11'20" R
+Saturn     17 Ari 39'36" R
+Uranus      4 Aqr 48'59" R
+Neptune    27 Cap 12'01" R
+Pluto       3 Sgr 27'39"
+mean Node  18 Vir 37'12" R
+House  1   20 Cap 26'09"
+House  2   11 Psc 03'37"
+House  3   22 Ari 55'06"
+House  4   20 Tau 22'39"
+House  5   10 Gem 49'23"
+House  6   29 Gem 17'53"
+House  7   20 Cnc 26'09"
+House  8   11 Vir 03'37"
+House  9   22 Lib 55'06"
+House 10   20 Sco 22'39"
+House 11   10 Sgr 49'23"
+House 12   29 Sgr 17'53"
+Ascendant  20 Cap 26'09"
+MC         20 Sco 22'39"

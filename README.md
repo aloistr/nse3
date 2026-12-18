@@ -81,11 +81,13 @@ Every function that uses the state of the library is a method of `Context`, with
 
 ## Versioning
 
-The version is the number of the Swiss Ephemeris release that the package contains. npm does not allow leading zeros, so on npm the version is written without them: swisseph3 3.2.0 contains Swiss Ephemeris 3.02.00. Versions 0.0.1 to 0.0.3 were pre-releases.
+The version is the number of the Swiss Ephemeris release that the package contains. npm does not allow leading zeros, so on npm the version is written without them: swisseph3 3.2.0 contains Swiss Ephemeris 3.02.00. A release of the binding alone, with the same Swiss Ephemeris, takes the next patch number: swisseph3 3.2.1 contains Swiss Ephemeris 3.02.00. Versions 0.0.1 to 0.0.3 were pre-releases.
 
-**Current Version: 3.02.00** (npm 3.2.0, Swiss Ephemeris 3.02.00)
+**Current Version: 3.2.1** (Swiss Ephemeris 3.02.00)
 
 ## Documentation
+
+Documentation of swisseph3, with a complete chart example: https://www.astro.com/swisseph/bindings/node/
 
 This library is fully typed and documented via intellisense. To access its documentation simply hover over its functions in your favorite code editor:
 

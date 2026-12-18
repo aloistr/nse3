@@ -1,32 +1,27 @@
 /**
- * ## swisseph3
- * Node.js bindings for Swiss Ephemeris 3, based on sweph by Timotej Rojko  
- * 
- * [Official programmer's documentation for the Swiss Ephemeris](https://www.astro.com/swisseph/swephprg.htm)  
- * [Official guide for the Swiss Ephemeris](https://www.astro.com/ftp/swisseph/doc/swisseph.htm)  
- * [swisseph3 on GitHub](https://github.com/aloistr/nse3)  
- * [swisseph3 on NPM](https://npmjs.com/package/swisseph3)  
- * 
- * ### Usage
+ * swisseph3: Node.js binding for Swiss Ephemeris 3 by Astrodienst AG, based on sweph by
+ * Timotej Rojko.
+ *
+ * Documentation: https://www.astro.com/swisseph/bindings/node/ (made with TypeDoc from this
+ * file and the guide pages in docs/; the @group tags below sort the functions on those pages).
+ * Swiss Ephemeris 3 programmer's documentation: https://www.astro.com/swisseph/swephprg3.htm
+ *
  * ```
- * const { utc_to_jd, calc, houses_ex2, constants, set_ephe_path } = require("swisseph3");
- * // or import { utc_to_jd, calc, houses_ex2, constants, set_ephe_path } from "swisseph3";
- *
- * set_ephe_path("./ephemeris"); // folder containing your ephemeris files;
- *
- * const date = utc_to_jd(2020, 1, 25, 15, 35, 0, constants.SE_GREG_CAL); // 25 Jan 2020, 15:35:00, gregorian calendar
- * if(date.flag !== constants.OK) { throw new Error(date.error); }
- *
- * const [ jd_et, jd_ut ] = date.data; // et for planets, ut for houses
- * const flags = constants.SEFLG_SWIEPH | constants.SEFLG_SPEED; // use the ephemeris files and enable speeds
- * const planets = calc(jd_et, constants.SE_SUN, flags);
- * if(planets.flag !== flags) { console.log(planets.error); } // if the flags are not the same then something went wrong
- *
- * const houses = houses_ex2(jd_ut, 0, 37, 54, "P"); // placidus houses on latitude 37 longitude 54
- * if(houses.flag !== constants.OK) { console.log(houses.error) } // if flag is not equal to OK then something went wrong
- *
- * console.log(planets.data, houses.data)
+ * const swe = require("swisseph3"); // or: import swe from "swisseph3";
+ * swe.set_ephe_path(null);
+ * const jd = swe.julday(1997, 9, 30, 14.0, swe.constants.SE_GREG_CAL); // 30 Sep 1997, 14:00 UT
+ * const sun = swe.calc_ut(jd, swe.constants.SE_SUN, swe.constants.SEFLG_SPEED);
+ * const h = swe.houses(jd, 47.3333, 8.5833, "P"); // h.data.houses[1] is house 1
  * ```
+ * @packageDocumentation
+ * @document docs/chart.md
+ * @document docs/asteroids.md
+ * @document docs/house-cusps.md
+ * @document docs/dates.md
+ * @document docs/ephemeris-files.md
+ * @document docs/contexts.md
+ * @document docs/errors.md
+ * @document docs/other-functions.md
  */
 
 /*
@@ -1644,6 +1639,7 @@ type VisLimitMagData = [
  * console.log(`longitude: ${xout[0]}`); // 175.3105252818041
  * console.log(`latitude: ${xout[1]}`); // 0.509658007648201
  * ```
+ * @group Rarely needed: rising, setting, horizon
  */
 export function azalt_rev(tjd_ut: number, calc_flag: number, geopos: [longitude: number, latitude: number, elevation: number], xin: [azimuth: number, true_altitude: number]): AzaltRev;
 
@@ -1685,6 +1681,7 @@ export function azalt_rev(tjd_ut: number, calc_flag: number, geopos: [longitude:
  * console.log(`true altitude: ${xaz[1]}`); // 26.516547552622036
  * console.log(`apparent altitude: ${xaz[2]}`); // 26.548494157228824
  * ```
+ * @group Rarely needed: rising, setting, horizon
  */
 export function azalt(tjd_ut: number, calc_flag: number, geopos: [longitude: number, latitude: number, elevation: number], atpress: number, attemp: number, xin: [lon_or_ra: number, lat_or_dec: number, distance: number]): Azalt;
 
@@ -1725,6 +1722,7 @@ export function azalt(tjd_ut: number, calc_flag: number, geopos: [longitude: num
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`Longitude: ${result.data[0]}`); // 56.47856112892569
  * ```
+ * @group Topocentric and planetocentric positions
  */
 export function calc_pctr(tjd_et: number, ipl: number, iplctr: number, iflag: number): Calc;
 
@@ -1773,6 +1771,7 @@ export function calc_pctr(tjd_et: number, ipl: number, iplctr: number, iflag: nu
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`Longitude: ${result.data[0]}`); // 175.3105252818041
  * ```
+ * @group Chart
  */
 export function calc_ut(tjd_ut: number, ipl: number, iflag: number): Calc;
 
@@ -1814,6 +1813,7 @@ export function calc_ut(tjd_ut: number, ipl: number, iflag: number): Calc;
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`true obliquity: ${result.data[0]}`); // 23.437676720534085
  * ```
+ * @group Chart
  */
 export function calc(tjd_et: number, ipl: number, iflag: number): Calc;
 
@@ -1835,6 +1835,7 @@ export function calc(tjd_et: number, ipl: number, iflag: number): Calc;
  * set_ephe_path(null); // required before further calls
  * console.log(calc(2451545.0, constants.SE_MARS, constants.SEFLG_SWIEPH).data[0]); // 327.9627294785954
  * ```
+ * @group Chart
  */
 export function close(): void;
 
@@ -1871,6 +1872,7 @@ export function close(): void;
  * console.log(`right ascension: ${result[0]}`); // 175.89821165706226
  * console.log(`speed in right ascension: ${result[3]}`); // 11.265082430291955
  * ```
+ * @group Degrees, centiseconds and coordinates
  */
 export function cotrans_sp(xpo: [lon: number, lat: number, dist: number, lonSpd: number, latSpd: number, distSpd: number], eps: number): CoTransSp;
 
@@ -1904,6 +1906,7 @@ export function cotrans_sp(xpo: [lon: number, lat: number, dist: number, lonSpd:
  * console.log(`right ascension: ${result[0]}`); // 175.89821165706226
  * console.log(`declination: ${result[1]}`); // 2.331301271288569
  * ```
+ * @group Degrees, centiseconds and coordinates
  */
 export function cotrans(xpo: [lon: number, lat: number, dist: number], eps: number): CoTrans;
 
@@ -1928,6 +1931,7 @@ export function cotrans(xpo: [lon: number, lat: number, dist: number], eps: numb
  * console.log(cs2degstr(2345464)); // " 6°30'55"
  * console.log(cs2degstr(10799950)); // "29°59'59" (29 deg 59'59.50" is not rounded up to the next sign)
  * ```
+ * @group Degrees, centiseconds and coordinates
  */
 export function cs2degstr(csec: number): string;
 
@@ -1953,6 +1957,7 @@ export function cs2degstr(csec: number): string;
  * console.log(cs2lonlatstr(-2345464, "N", "S")); // "6S30'55"
  * console.log(cs2lonlatstr(3600000, "E", "W")); // "10E00"
  * ```
+ * @group Degrees, centiseconds and coordinates
  */
 export function cs2lonlatstr(csec: number, pchar: string, mchar: string): string;
 
@@ -1976,6 +1981,7 @@ export function cs2lonlatstr(csec: number, pchar: string, mchar: string): string
  * console.log(cs2timestr(5225000, ":", false)); // "14:30:50"
  * console.log(cs2timestr(5220000, ":", true)); // "14:30"
  * ```
+ * @group Degrees, centiseconds and coordinates
  */
 export function cs2timestr(csec: number, sep: string, suppresszero: boolean): string;
 
@@ -1995,6 +2001,7 @@ export function cs2timestr(csec: number, sep: string, suppresszero: boolean): st
  * ```
  * console.log(csnorm(-360000)); // 129240000 (-1 degree -> 359 degrees)
  * ```
+ * @group Degrees, centiseconds and coordinates
  */
 export function csnorm(csec: number): number;
 
@@ -2015,6 +2022,7 @@ export function csnorm(csec: number): number;
  * console.log(csroundsec(2345464)); // 2345500
  * console.log(csroundsec(10799950)); // 10799900 (29 deg 59'59.50" -> 29 deg 59'59")
  * ```
+ * @group Degrees, centiseconds and coordinates
  */
 export function csroundsec(csec: number): number;
 
@@ -2035,6 +2043,7 @@ export function csroundsec(csec: number): number;
  * console.log(d2l(546546.7868)); // 546547
  * console.log(d2l(-2.5)); // -3
  * ```
+ * @group Degrees, centiseconds and coordinates
  */
 export function d2l(x: number): number;
 
@@ -2067,6 +2076,7 @@ export function d2l(x: number): number;
  * const bad = date_conversion(1997, 2, 30, 14, "g");
  * console.log(bad.flag); // -1
  * ```
+ * @group Time and Delta T
  */
 export function date_conversion(y: number, m: number, d: number, hour: number, c: "g" | "j" | (string & {})): DateConversion;
 
@@ -2084,6 +2094,7 @@ export function date_conversion(y: number, m: number, d: number, hour: number, c
  * const dow = day_of_week(2450722.083333); // 1997-09-30
  * console.log(dow); // 1 (Tuesday)
  * ```
+ * @group Time and Delta T
  */
 export function day_of_week(jd: number): number;
 
@@ -2106,6 +2117,7 @@ export function day_of_week(jd: number): number;
  * console.log(deg_midp(10, 350)); // 0
  * console.log(deg_midp(200, 10)); // 285
  * ```
+ * @group Degrees, centiseconds and coordinates
  */
 export function deg_midp(x1: number, x0: number): number;
 
@@ -2125,6 +2137,7 @@ export function deg_midp(x1: number, x0: number): number;
  * console.log(degnorm(-10)); // 350
  * console.log(degnorm(720)); // 0
  * ```
+ * @group Chart
  */
 export function degnorm(x: number): number;
 
@@ -2158,6 +2171,7 @@ export function degnorm(x: number): number;
  * const result = deltat_ex(2450722.083333, constants.SEFLG_SWIEPH); // 1997-09-30 14:00 UT
  * console.log(`Delta T in seconds: ${result.data * 86400}`); // 62.80490766534815
  * ```
+ * @group Time and Delta T
  */
 export function deltat_ex(tjd: number, ephe_flag: number): DeltaT;
 
@@ -2182,6 +2196,7 @@ export function deltat_ex(tjd: number, ephe_flag: number): DeltaT;
  * const dt = deltat(2450722.083333); // 1997-09-30 14:00 UT
  * console.log(`Delta T in seconds: ${dt * 86400}`); // 62.80490766534815
  * ```
+ * @group Time and Delta T
  */
 export function deltat(tjd: number): number;
 
@@ -2203,6 +2218,7 @@ export function deltat(tjd: number): number;
  * console.log(difcs2n(155, 160)); // -5
  * console.log(difcs2n(100, 129599900)); // 200
  * ```
+ * @group Degrees, centiseconds and coordinates
  */
 export function difcs2n(p1: number, p2: number): number;
 
@@ -2223,6 +2239,7 @@ export function difcs2n(p1: number, p2: number): number;
  * ```
  * console.log(difcsn(155, 160)); // 129599995
  * ```
+ * @group Degrees, centiseconds and coordinates
  */
 export function difcsn(p1: number, p2: number): number;
 
@@ -2243,6 +2260,7 @@ export function difcsn(p1: number, p2: number): number;
  * console.log(difdeg2n(120, 130)); // -10
  * console.log(difdeg2n(10, 350)); // 20
  * ```
+ * @group Degrees, centiseconds and coordinates
  */
 export function difdeg2n(p1: number, p2: number): number;
 
@@ -2264,6 +2282,7 @@ export function difdeg2n(p1: number, p2: number): number;
  * console.log(difrad2n(Math.PI / 2, 0)); // 1.5707963267948966
  * console.log(difrad2n(0.1, 2 * Math.PI - 0.1)); // 0.1999999999999993
  * ```
+ * @group Degrees, centiseconds and coordinates
  */
 export function difrad2n(p1: number, p2: number): number;
 
@@ -2283,6 +2302,7 @@ export function difrad2n(p1: number, p2: number): number;
  * ```
  * console.log(difdegn(120, 130)); // 350
  * ```
+ * @group Degrees, centiseconds and coordinates
  */
 export function difdegn(p1: number, p2: number): number;
 
@@ -2312,6 +2332,7 @@ export function difdegn(p1: number, p2: number): number;
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`${result.name}: ${result.data}`); // Aldebaran,alTau: 0.86
  * ```
+ * @group Rarely needed: fixed stars
  */
 export function fixstar_mag(star: string): FixStarMag;
 
@@ -2368,6 +2389,7 @@ export function fixstar_mag(star: string): FixStarMag;
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`${result.name}: ${result.data[0]}`); // Aldebaran,alTau: 69.75934174429129
  * ```
+ * @group Rarely needed: fixed stars
  */
 export function fixstar_ut(star: string, tjd_ut: number, iflag: number): FixStar;
 
@@ -2425,6 +2447,7 @@ export function fixstar_ut(star: string, tjd_ut: number, iflag: number): FixStar
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`${result.name}: ${result.data[0]}`); // Spica,alVir: 203.83614804453896
  * ```
+ * @group Rarely needed: fixed stars
  */
 export function fixstar(star: string, tjd_et: number, iflag: number): FixStar;
 
@@ -2456,6 +2479,7 @@ export function fixstar(star: string, tjd_et: number, iflag: number): FixStar;
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`${result.name}: ${result.data}`); // Sirius,alCMa: -1.46
  * ```
+ * @group Rarely needed: fixed stars
  */
 export function fixstar2_mag(star: string): FixStarMag;
 
@@ -2515,6 +2539,7 @@ export function fixstar2_mag(star: string): FixStarMag;
  * console.log(`${result.name}: ${result.data[0]}`); // Aldebaran,alTau: 69.75934174429129
  * console.log(`light years: ${result.data[2] * constants.SE_AUNIT_TO_LIGHTYEAR}`); // 66.64371599805129
  * ```
+ * @group Rarely needed: fixed stars
  */
 export function fixstar2_ut(star: string, tjd_ut: number, iflag: number): FixStar;
 
@@ -2571,6 +2596,7 @@ export function fixstar2_ut(star: string, tjd_ut: number, iflag: number): FixSta
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`${result.name}: ${result.data[0]}`); // Aldebaran,alTau: 69.79031730256814
  * ```
+ * @group Rarely needed: fixed stars
  */
 export function fixstar2(star: string, tjd_et: number, iflag: number): FixStar;
 
@@ -2618,6 +2644,7 @@ export function fixstar2(star: string, tjd_et: number, iflag: number): FixStar;
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`sector: ${result.data}`); // 15.061520465394935
  * ```
+ * @group Other house functions
  */
 export function gauquelin_sector(tjd_ut: number, ipl: number, starname: string | null, iflag: number, imeth: number, geopos: [longitude: number, latitude: number, elevation: number], atpress: number, attemp: number): GauquelinSector;
 
@@ -2654,6 +2681,7 @@ export function gauquelin_sector(tjd_ut: number, ipl: number, starname: string |
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`ayanamsha: ${result.data}`); // 23.824522996763704
  * ```
+ * @group Sidereal zodiac
  */
 export function get_ayanamsa_ex_ut(tjd_ut: number, iflag: number): Ayanamsa;
 
@@ -2690,6 +2718,7 @@ export function get_ayanamsa_ex_ut(tjd_ut: number, iflag: number): Ayanamsa;
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`ayanamsha: ${result.data}`); // 23.853222456319372
  * ```
+ * @group Sidereal zodiac
  */
 export function get_ayanamsa_ex(tjd_et: number, iflag: number): Ayanamsa;
 
@@ -2711,6 +2740,7 @@ export function get_ayanamsa_ex(tjd_et: number, iflag: number): Ayanamsa;
  * const name = get_ayanamsa_name(constants.SE_SIDM_LAHIRI);
  * console.log(name); // Lahiri
  * ```
+ * @group Sidereal zodiac
  */
 export function get_ayanamsa_name(isidmode: number): string;
 
@@ -2735,6 +2765,7 @@ export function get_ayanamsa_name(isidmode: number): string;
  * const aya = get_ayanamsa_ut(2450722.083333); // 1997-09-30 14:00 UT
  * console.log(aya); // 23.825620301997105
  * ```
+ * @group Sidereal zodiac
  */
 export function get_ayanamsa_ut(tjd_ut: number): number;
 
@@ -2759,6 +2790,7 @@ export function get_ayanamsa_ut(tjd_ut: number): number;
  * const aya = get_ayanamsa(2451545.0); // J2000
  * console.log(aya); // 23.8570923254552
  * ```
+ * @group Sidereal zodiac
  */
 export function get_ayanamsa(tjd_et: number): number;
 
@@ -2795,6 +2827,7 @@ export function get_ayanamsa(tjd_et: number): number;
  * const fd = get_current_file_data(0);
  * console.log(fd.path, fd.start, fd.end, fd.denum); // /home/ephe/sepl_18.se3 2378496.5 2597651.3591467496 441
  * ```
+ * @group Ephemeris files and settings
  */
 export function get_current_file_data(ifno: number): GetCurrentFileData;
 
@@ -2817,6 +2850,7 @@ export function get_current_file_data(ifno: number): GetCurrentFileData;
  * calc(2451545.0, constants.SE_MARS, constants.SEFLG_SWIEPH);
  * console.log(get_denum()); // 441
  * ```
+ * @group Ephemeris files and settings
  */
 export function get_denum(): number;
 
@@ -2838,6 +2872,7 @@ export function get_denum(): number;
  * ```
  * console.log(get_library_path()); // e.g. /home/projects/nse3dev/build/Release/sweph.node
  * ```
+ * @group Ephemeris files and settings
  */
 export function get_library_path(): string;
 
@@ -2870,6 +2905,7 @@ export function get_library_path(): string;
  * console.log(sdet.split("\n")[1]); // Delta T (long-term): Stephenson/Morrison/Hohenkerk 2016 (before 1955)
  * set_astro_models("", 0); // back to the models of the current version
  * ```
+ * @group Ephemeris files and settings
  */
 export function get_astro_models(samod: string, iflag: number): string;
 
@@ -2936,6 +2972,7 @@ export function get_astro_models(samod: string, iflag: number): string;
  * console.log(`e: ${result.data[1]}`); // 0.09331513678983484
  * console.log(`synodic period: ${result.data[13]}`); // 779.9494039805967
  * ```
+ * @group Nodes, apsides and orbital elements
  */
 export function get_orbital_elements(tjd_et: number, ipl: number, iflag: number): GetOrbitalElements;
 
@@ -2963,6 +3000,7 @@ export function get_orbital_elements(tjd_et: number, ipl: number, iflag: number)
  * console.log(get_planet_name(constants.SE_PLUTO)); // Pluto
  * console.log(get_planet_name(constants.SE_AST_OFFSET + 433)); // Eros
  * ```
+ * @group Chart
  */
 export function get_planet_name(ipl: number): string;
 
@@ -2981,6 +3019,7 @@ export function get_planet_name(ipl: number): string;
  * const acceleration = get_tid_acc();
  * console.log(acceleration); // -25.936 (SE_TIDAL_DE441)
  * ```
+ * @group Time and Delta T
  */
 export function get_tid_acc(): number;
 
@@ -3051,6 +3090,7 @@ export function get_tid_acc(): number;
  * console.log(`AltO: ${result.data[0]}`); // 1.0647815833076129
  * console.log(`AziO: ${result.data[3]}`); // 113.6583661439023
  * ```
+ * @group Rarely needed: phenomena, visibility, heliacal events
  */
 export function heliacal_pheno_ut(tjd_ut: number, dgeo: [longitude: number, latitude: number, elevation: number], datm: [pressure: number, temperature: number, humidity: number, meteorological_range: number], dobs: [age: number, sellen_ratio: number, optical_type: number, optical_magnification: number, optical_aperture: number, optical_transmission: number], objectname: string, event_type: number, helflag: number): HeliacalPheno;
 
@@ -3115,6 +3155,7 @@ export function heliacal_pheno_ut(tjd_ut: number, dgeo: [longitude: number, lati
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`start visibility: ${result.data[0]}`); // 2450833.7641782844 (1998-01-20)
  * ```
+ * @group Rarely needed: phenomena, visibility, heliacal events
  */
 export function heliacal_ut(tjdstart: number, dgeo: [longitude: number, latitude: number, elevation: number], datm: [pressure: number, temperature: number, humidity: number, meteorological_range: number], dobs: [age: number, sellen_ratio: number, optical_type: number, optical_magnification: number, optical_aperture: number, optical_transmission: number], objectname: string, event_type: number, helflag: number): Heliacal;
 
@@ -3151,6 +3192,7 @@ export function heliacal_ut(tjdstart: number, dgeo: [longitude: number, latitude
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`Date: ${result.date}`); // 2450858.936559335
  * ```
+ * @group Rarely needed: heliocentric crossings
  */
 export function helio_cross_ut(ipl: number, x2cross: number, tjd_ut: number, iflag: number, dir: number): Cross & Flag;
 
@@ -3187,6 +3229,7 @@ export function helio_cross_ut(ipl: number, x2cross: number, tjd_ut: number, ifl
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`Date: ${result.date}`); // 2450858.9372889316
  * ```
+ * @group Rarely needed: heliocentric crossings
  */
 export function helio_cross(ipl: number, x2cross: number, tjd_et: number, iflag: number, dir: number): Cross & Flag;
 
@@ -3210,6 +3253,7 @@ export function helio_cross(ipl: number, x2cross: number, tjd_et: number, iflag:
  * console.log(house_name("Koch")); // Koch (only the first character "K" is used)
  * console.log(house_name("Z")); // Placidus (unknown letter)
  * ```
+ * @group Chart
  */
 export function house_name(hsys: HouseSystems | string & {}): string;
 
@@ -3267,6 +3311,7 @@ export function house_name(hsys: HouseSystems | string & {}): string;
  * if (result.error) { console.log(result.error); }
  * console.log(`house position: ${result.data}`); // 8.312826511535022
  * ```
+ * @group Other house functions
  */
 export function house_pos(armc: number, geolat: number, eps: number, hsys: HouseSystems | string & {}, xpin: [longitude: number, latitude: number]): HousePosition;
 
@@ -3351,6 +3396,7 @@ export function house_pos(armc: number, geolat: number, eps: number, hsys: House
  * console.log(`house 1: ${result.data.houses[1]}`); // 290.43564149288403
  * console.log(`speed of house 1: ${result.data.housesSpeed[1]}`); // 421.7091494297186
  * ```
+ * @group Rarely needed: house cusps with speeds
  */
 export function houses_armc_ex2(armc: number, geolat: number, eps: number, hsys: "G", decl?: number): HousesEx<37>;
 export function houses_armc_ex2(armc: number, geolat: number, eps: number, hsys: HouseSystems, decl?: number): HousesEx<13>;
@@ -3427,6 +3473,7 @@ export function houses_armc_ex2(armc: number, geolat: number, eps: number, hsys:
  * console.log(`house 1: ${result.data.houses[1]}`); // 290.43564149288403
  * console.log(`MC: ${result.data.points[constants.SE_MC]}`); // 230.37722732691338
  * ```
+ * @group Other house functions
  */
 export function houses_armc(armc: number, geolat: number, eps: number, hsys: "G", decl?: number): Houses<37>;
 export function houses_armc(armc: number, geolat: number, eps: number, hsys: HouseSystems, decl?: number): Houses<13>;
@@ -3494,6 +3541,7 @@ export function houses_armc(armc: number, geolat: number, eps: number, hsys: str
  * console.log(`house 1: ${result.data.houses[1]}`); // 265.7279108557203
  * console.log(`MC: ${result.data.points[constants.SE_MC]}`); // 205.6694966897497
  * ```
+ * @group Chart
  */
 export function houses_ex(tjd_ut: number, iflag: number, geolat: number, geolon: number, hsys: "G"): Houses<37>;
 export function houses_ex(tjd_ut: number, iflag: number, geolat: number, geolon: number, hsys: HouseSystems): Houses<13>;
@@ -3566,6 +3614,7 @@ export function houses_ex(tjd_ut: number, iflag: number, geolat: number, geolon:
  * console.log(`house 1: ${result.data.houses[1]}`); // 290.43564149288403
  * console.log(`MC: ${result.data.points[constants.SE_MC]}`); // 230.37722732691338
  * ```
+ * @group Rarely needed: house cusps with speeds
  */
 export function houses_ex2(tjd_ut: number, iflag: number, geolat: number, geolon: number, hsys: "G"): HousesEx<37>;
 export function houses_ex2(tjd_ut: number, iflag: number, geolat: number, geolon: number, hsys: HouseSystems): HousesEx<13>;
@@ -3624,6 +3673,7 @@ export function houses_ex2(tjd_ut: number, iflag: number, geolat: number, geolon
  * console.log(`house 1: ${result.data.houses[1]}`); // 290.43564149288403
  * console.log(`MC: ${result.data.points[constants.SE_MC]}`); // 230.37722732691338
  * ```
+ * @group Chart
  */
 export function houses(tjd_ut: number, geolat: number, geolon: number, hsys: "G"): Houses<37>;
 export function houses(tjd_ut: number, geolat: number, geolon: number, hsys: HouseSystems): Houses<13>;
@@ -3658,6 +3708,7 @@ export function houses(tjd_ut: number, geolat: number, geolon: number, hsys: str
  * console.log(utc.year, utc.month, utc.day, utc.hour, utc.minute); // 1997 9 30 14 0
  * console.log(utc.second); // 0.00001341104507446289
  * ```
+ * @group Time and Delta T
  */
 export function jdet_to_utc(tjd_et: number, gregflag: number): DateObject2;
 
@@ -3690,6 +3741,7 @@ export function jdet_to_utc(tjd_et: number, gregflag: number): DateObject2;
  * console.log(utc.year, utc.month, utc.day, utc.hour, utc.minute); // 1997 9 30 14 0
  * console.log(utc.second); // 0.00001341104507446289
  * ```
+ * @group Time and Delta T
  */
 export function jdut1_to_utc(tjd_ut: number, gregflag: number): DateObject2;
 
@@ -3719,6 +3771,7 @@ export function jdut1_to_utc(tjd_ut: number, gregflag: number): DateObject2;
  * const tjd_ut = julday(1997, 9, 30, 14, constants.SE_GREG_CAL); // 1997-09-30 14:00 UT
  * console.log(tjd_ut); // 2450722.0833333335
  * ```
+ * @group Chart
  */
 export function julday(year: number, month: number, day: number, hour: number, gregflag: number): number
 
@@ -3747,6 +3800,7 @@ export function julday(year: number, month: number, day: number, hour: number, g
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`LMT: ${result.data}`); // 2450722.076340331
  * ```
+ * @group Time and Delta T
  */
 export function lat_to_lmt(tjd_lat: number, geolon: number): LocalMeanTime;
 
@@ -3774,6 +3828,7 @@ export function lat_to_lmt(tjd_lat: number, geolon: number): LocalMeanTime;
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`LAT: ${result.data}`); // 2450722.0903272443
  * ```
+ * @group Time and Delta T
  */
 export function lmt_to_lat(tjd_lmt: number, geolon: number): LocalApparentTime;
 
@@ -3819,6 +3874,7 @@ export function lmt_to_lat(tjd_lmt: number, geolon: number): LocalApparentTime;
  * console.log(`umbral magnitude: ${result.data[0]}`); // 1.3248729946379374
  * console.log(`moon altitude: ${result.data[6]}`); // 22.36685960478542
  * ```
+ * @group Rarely needed: eclipses and occultations
  */
 export function lun_eclipse_how(tjd_ut: number, ifl: number, geopos: [longitude: number, latitude: number, elevation: number]): LunEclipseHow;
 
@@ -3883,6 +3939,7 @@ export function lun_eclipse_how(tjd_ut: number, ifl: number, geopos: [longitude:
  * console.log(`moonset: ${result.data[9]}`); // 2450885.7449153163 (05:53 UT)
  * console.log(`penumbral magnitude: ${result.attributes[1]}`); // 0.7089567111244267
  * ```
+ * @group Rarely needed: eclipses and occultations
  */
 export function lun_eclipse_when_loc(tjd_start: number, ifl: number, geopos: [longitude: number, latitude: number, elevation: number], backward: boolean): LunEclipseWhenLoc;
 
@@ -3925,6 +3982,7 @@ export function lun_eclipse_when_loc(tjd_start: number, ifl: number, geopos: [lo
  * console.log(`maximum: ${result.data[0]}`); // 2451564.696882648 (2000-01-21 04:44 UT)
  * console.log(`totality: ${result.data[4]} - ${result.data[5]}`); // 2451564.670127136 - 2451564.7236252637
  * ```
+ * @group Rarely needed: eclipses and occultations
  */
 export function lun_eclipse_when(tjd_start: number, ifl: number, ifltype: number, backward: boolean): LunEclipseWhen;
 
@@ -3980,6 +4038,7 @@ export function lun_eclipse_when(tjd_start: number, ifl: number, ifltype: number
  * console.log(`retflag: ${result.flag}`); // 6 = SE_ECL_TOTAL | SE_ECL_NONCENTRAL
  * console.log(`maximum: ${result.data[0]}`); // 2450965.6301965336 (1998-06-01 03:07 UT)
  * ```
+ * @group Rarely needed: eclipses and occultations
  */
 export function lun_occult_when_glob(tjd_start: number, ipl: number, starname: string | null, ifl: number, ifltype: number, backward: boolean): EclipseWhenGlob;
 
@@ -4056,6 +4115,7 @@ export function lun_occult_when_glob(tjd_start: number, ipl: number, starname: s
  * console.log(`maximum: ${result.data[0]}`); // 2453146.993313474 (2004-05-21 11:50 UT)
  * console.log(`first contact: ${result.data[1]}`); // 2453146.9643773925
  * ```
+ * @group Rarely needed: eclipses and occultations
  */
 export function lun_occult_when_loc(tjd_start: number, ipl: number, starname: string | null, ifl: number, geopos: [longitude: number, latitude: number, elevation: number], backward: boolean): LunOccultWhenLoc;
 
@@ -4119,6 +4179,7 @@ export function lun_occult_when_loc(tjd_start: number, ipl: number, starname: st
  * console.log(`longitude: ${result.data[0]}`); // -148.65920724605226
  * console.log(`latitude: ${result.data[1]}`); // -8.658058762139442
  * ```
+ * @group Rarely needed: eclipses and occultations
  */
 export function lun_occult_where(tjd_ut: number, ipl: number, starname: string | null, ifl: number): LunOccultWhere;
 
@@ -4154,6 +4215,7 @@ export function lun_occult_where(tjd_ut: number, ipl: number, starname: string |
  * console.log(`Date: ${result.date}`); // 2450735.442541974
  * console.log(`Longitude: ${result.longitude}`); // 349.5005482153466
  * ```
+ * @group Crossings of the Sun and the Moon
  */
 export function mooncross_node_ut(tjd_ut: number, iflag: number): NodeCross;
 
@@ -4189,6 +4251,7 @@ export function mooncross_node_ut(tjd_ut: number, iflag: number): NodeCross;
  * console.log(`Date: ${result.date}`); // 2451551.7577673383
  * console.log(`Longitude: ${result.longitude}`); // 303.65329248292187
  * ```
+ * @group Crossings of the Sun and the Moon
  */
 export function mooncross_node(tjd_et: number, iflag: number): NodeCross;
 
@@ -4225,6 +4288,7 @@ export function mooncross_node(tjd_et: number, iflag: number): NodeCross;
  * if (result.date < tjd_ut) { throw new Error(result.error); }
  * console.log(`Date: ${result.date}`); // 2450736.14222852
  * ```
+ * @group Crossings of the Sun and the Moon
  */
 export function mooncross_ut(x2cross: number, tjd_ut: number, iflag: number): Cross;
 
@@ -4260,6 +4324,7 @@ export function mooncross_ut(x2cross: number, tjd_ut: number, iflag: number): Cr
  * if (result.date < tjd_et) { throw new Error(result.error); }
  * console.log(`Date: ${result.date}`); // 2451556.284331379
  * ```
+ * @group Crossings of the Sun and the Moon
  */
 export function mooncross(x2cross: number, tjd_et: number, iflag: number): Cross;
 
@@ -4314,6 +4379,7 @@ export function mooncross(x2cross: number, tjd_et: number, iflag: number): Cross
  * console.log(`Ascending node: ${result.data.ascending[0]}`); // 92.20306065265122
  * console.log(`Perihelion: ${result.data.perihelion[0]}`); // 291.25537813234445
  * ```
+ * @group Nodes, apsides and orbital elements
  */
 export function nod_aps_ut(tjd_ut: number, ipl: number, iflag: number, method: number): NodAps;
 
@@ -4368,6 +4434,7 @@ export function nod_aps_ut(tjd_ut: number, ipl: number, iflag: number, method: n
  * console.log(`Ascending node: ${result.data.ascending[0]}`); // 123.95406242538807
  * console.log(`Perigee: ${result.data.perihelion[0]}`); // 72.9941980683549
  * ```
+ * @group Nodes, apsides and orbital elements
  */
 export function nod_aps(tjd_et: number, ipl: number, iflag: number, method: number): NodAps;
 
@@ -4404,6 +4471,7 @@ export function nod_aps(tjd_et: number, ipl: number, iflag: number, method: numb
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(result.data.max, result.data.min, result.data.true); // 2.67601398288422 0.3728185826857075 1.8496122168094007
  * ```
+ * @group Nodes, apsides and orbital elements
  */
 export function orbit_max_min_true_distance(tjd_et: number, ipl: number, iflag: number): OrbitMaxMinTrueDistance;
 
@@ -4447,6 +4515,7 @@ export function orbit_max_min_true_distance(tjd_et: number, ipl: number, iflag: 
  * console.log(`phase: ${result.data[1]}`); // 0.011246029889170672
  * console.log(`parallax: ${result.data[5]}`); // 0.8996910277168182
  * ```
+ * @group Rarely needed: phenomena, visibility, heliacal events
  */
 export function pheno_ut(tjd_ut: number, ipl: number, iflag: number): Pheno;
 
@@ -4489,6 +4558,7 @@ export function pheno_ut(tjd_ut: number, ipl: number, iflag: number): Pheno;
  * console.log(`phase: ${result.data[1]}`); // 0.7580857815953479
  * console.log(`magnitude: ${result.data[4]}`); // -4.066129868726802
  * ```
+ * @group Rarely needed: phenomena, visibility, heliacal events
  */
 export function pheno(tjd_et: number, ipl: number, iflag: number): Pheno;
 
@@ -4510,6 +4580,7 @@ export function pheno(tjd_et: number, ipl: number, iflag: number): Pheno;
  * console.log(rad_midp(1, 0)); // 0.5
  * console.log(rad_midp(0.1, 2 * Math.PI - 0.1)); // 0
  * ```
+ * @group Degrees, centiseconds and coordinates
  */
 export function rad_midp(x1: number, x0: number): number;
 
@@ -4528,6 +4599,7 @@ export function rad_midp(x1: number, x0: number): number;
  * ```
  * console.log(radnorm(-1)); // 5.283185307179586
  * ```
+ * @group Degrees, centiseconds and coordinates
  */
 export function radnorm(x: number): number;
 
@@ -4574,6 +4646,7 @@ export function radnorm(x: number): number;
  * console.log(`apparent altitude: ${result.data}`); // 0.049566081932635786
  * console.log(`dip of the horizon: ${result.extended[3]}`); // -0.6211106966975707
  * ```
+ * @group Rarely needed: rising, setting, horizon
  */
 export function refrac_extended(inalt: number, geoalt: number, atpress: number, attemp: number, lapse_rate: number, calc_flag: number): RefracExtended;
 
@@ -4602,6 +4675,7 @@ export function refrac_extended(inalt: number, geoalt: number, atpress: number, 
  * const tru = refrac(0.5, 1013.25, 15, constants.SE_APP_TO_TRUE);
  * console.log(`true altitude: ${tru}`); // 0.02840663770167512
  * ```
+ * @group Rarely needed: rising, setting, horizon
  */
 export function refrac(inalt: number, atpress: number, attemp: number, calc_flag: number): number;
 
@@ -4629,6 +4703,7 @@ export function refrac(inalt: number, atpress: number, attemp: number, calc_flag
  * const date = revjul(2450722.083333, constants.SE_GREG_CAL);
  * console.log(date); // { year: 1997, month: 9, day: 30, hour: 13.99999200180173 }
  * ```
+ * @group Chart
  */
 export function revjul(tjd: number, gregflag: number): DateObject;
 
@@ -4672,6 +4747,7 @@ export function revjul(tjd: number, gregflag: number): DateObject;
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`sunset: ${result.data}`); // 2450722.2041610726 (1997-09-30 16:54 UT)
  * ```
+ * @group Rarely needed: rising, setting, horizon
  */
 export function rise_trans_true_hor(tjd_ut: number, ipl: number, starname: string | null, epheflag: number, rsmi: number, geopos: [longitude: number, latitude: number, elevation: number], atpress: number, attemp: number, horhgt: number): RiseTrans;
 
@@ -4731,6 +4807,7 @@ export function rise_trans_true_hor(tjd_ut: number, ipl: number, starname: strin
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`sunset: ${result.data}`); // 2450722.2134475214 (1997-09-30 17:07 UT)
  * ```
+ * @group Rarely needed: rising, setting, horizon
  */
 export function rise_trans(tjd_ut: number, ipl: number, starname: string | null, epheflag: number, rsmi: number, geopos: [longitude: number, latitude: number, elevation: number], atpress: number, attemp: number): RiseTrans;
 
@@ -4752,6 +4829,7 @@ export function rise_trans(tjd_ut: number, ipl: number, starname: string | null,
  * set_delta_t_userdef(constants.SE_DELTAT_AUTOMATIC); // back to automatic Delta T
  * console.log(deltat_ex(2450722.083333, constants.SEFLG_SWIEPH).data * 86400); // 62.80490766534815
  * ```
+ * @group Time and Delta T
  */
 export function set_delta_t_userdef(t_acc: number): void;
 
@@ -4785,6 +4863,7 @@ export function set_delta_t_userdef(t_acc: number): void;
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`Sun: ${result.data[0]}`); // 187.4420562695678
  * ```
+ * @group Chart
  */
 export function set_ephe_path(path: string | null): void;
 
@@ -4809,6 +4888,7 @@ export function set_ephe_path(path: string | null): void;
  * set_interpolate_nut(false);
  * console.log((interp - exact) * 3600000); // 0.7342144234207503 (mas)
  * ```
+ * @group Ephemeris files and settings
  */
 export function set_interpolate_nut(do_interpolate: boolean): void;
 
@@ -4835,6 +4915,7 @@ export function set_interpolate_nut(do_interpolate: boolean): void;
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`Mars: ${result.data[0]}`); // 327.9627294792487
  * ```
+ * @group Ephemeris files and settings
  */
 export function set_jpl_file(fname: string): void;
 
@@ -4876,6 +4957,7 @@ export function set_jpl_file(fname: string): void;
  * // user-defined ayanamsha: 25 degrees at J2000
  * set_sid_mode(constants.SE_SIDM_USER, 2451545.0, 25);
  * ```
+ * @group Sidereal zodiac
  */
 export function set_sid_mode(sid_mode: number, t0: number, ayan_t0: number): void;
 
@@ -4905,6 +4987,7 @@ export function set_sid_mode(sid_mode: number, t0: number, ayan_t0: number): voi
  * console.log(deltat(1000000.5) * 86400); // 46531.305248160475 s
  * set_astro_models("", 0); // back to the models of the current version
  * ```
+ * @group Ephemeris files and settings
  */
 export function set_astro_models(samod: string, iflag: number): void;
 
@@ -4928,6 +5011,7 @@ export function set_astro_models(samod: string, iflag: number): void;
  * set_tid_acc(constants.SE_TIDAL_AUTOMATIC); // back to automatic setting
  * console.log(get_tid_acc()); // -25.936
  * ```
+ * @group Time and Delta T
  */
 export function set_tid_acc(t_acc: number): void;
 
@@ -4945,6 +5029,7 @@ export function set_tid_acc(t_acc: number): void;
  * ```
  * set_lapse_rate(0.0065); // the default value SE_LAPSE_RATE
  * ```
+ * @group Rarely needed: rising, setting, horizon
  */
 export function set_lapse_rate(lapse_rate: number): void;
 
@@ -4977,6 +5062,7 @@ export function set_lapse_rate(lapse_rate: number): void;
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`topocentric longitude: ${result.data[0]}`); // 175.1220547736358
  * ```
+ * @group Topocentric and planetocentric positions
  */
 export function set_topo(geolon: number, geolat: number, altitude: number): void;
 
@@ -5002,6 +5088,7 @@ export function set_topo(geolon: number, geolat: number, altitude: number): void
  * const st = sidtime(2450722.083333); // 1997-09-30 14:00 UT
  * console.log(st); // 14.623590149280508
  * ```
+ * @group Time and Delta T
  */
 export function sidtime(tjd_ut: number): number;
 
@@ -5029,6 +5116,7 @@ export function sidtime(tjd_ut: number): number;
  * const x = calc_ut(tjd_ut, constants.SE_ECL_NUT, 0).data; // x[0] true obliquity, x[2] nutation in longitude
  * console.log(sidtime0(tjd_ut, x[0], x[2])); // 14.623590149280508, as sidtime(tjd_ut)
  * ```
+ * @group Time and Delta T
  */
 export function sidtime0(tjd_ut: number, eps: number, nut: number): number;
 
@@ -5079,6 +5167,7 @@ export function sidtime0(tjd_ut: number, eps: number, nut: number): number;
  * console.log(`magnitude: ${result.data[8]}`); // 1.0495677994324946
  * console.log(`saros: ${result.data[9]} / ${result.data[10]}`); // 127 / 57
  * ```
+ * @group Rarely needed: eclipses and occultations
  */
 export function sol_eclipse_how(tjd_ut: number, ifl: number, geopos: [longitude: number, latitude: number, elevation: number]): SolEclipseHow;
 
@@ -5135,6 +5224,7 @@ export function sol_eclipse_how(tjd_ut: number, ifl: number, geopos: [longitude:
  * console.log(`retflag: ${result.flag}`); // 5 = SE_ECL_TOTAL | SE_ECL_CENTRAL
  * console.log(`maximum: ${result.data[0]}`); // 2452082.0025708624 (2001-06-21 12:04 UT)
  * ```
+ * @group Rarely needed: eclipses and occultations
  */
 export function sol_eclipse_when_glob(tjd_start: number, ifl: number, ifltype: number, backward: boolean): EclipseWhenGlob;
 
@@ -5202,6 +5292,7 @@ export function sol_eclipse_when_glob(tjd_start: number, ifl: number, ifltype: n
  * console.log(`maximum: ${result.data[0]}`); // 2451401.9397756564 (1999-08-11 10:33 UT)
  * console.log(`magnitude: ${result.attributes[8]}`); // 0.971597956059204
  * ```
+ * @group Rarely needed: eclipses and occultations
  */
 export function sol_eclipse_when_loc(tjd_start: number, ifl: number, geopos: [longitude: number, latitude: number, elevation: number], backward: boolean): SolEclipseWhenLoc;
 
@@ -5267,6 +5358,7 @@ export function sol_eclipse_when_loc(tjd_start: number, ifl: number, geopos: [lo
  * console.log(`latitude: ${result.data[1]}`); // -11.254339854681358
  * console.log(`magnitude: ${result.attributes[8]}`); // 1.0495677925851186
  * ```
+ * @group Rarely needed: eclipses and occultations
  */
 export function sol_eclipse_where(tjd_ut: number, ifl: number): SolEclipseWhere;
 
@@ -5302,6 +5394,7 @@ export function sol_eclipse_where(tjd_ut: number, ifl: number): SolEclipseWhere;
  * if (result.date < tjd_ut) { throw new Error(result.error); }
  * console.log(`Date: ${result.date}`); // 2450893.3295325497
  * ```
+ * @group Crossings of the Sun and the Moon
  */
 export function solcross_ut(x2cross: number, tjd_ut: number, iflag: number): Cross;
 
@@ -5337,6 +5430,7 @@ export function solcross_ut(x2cross: number, tjd_ut: number, iflag: number): Cro
  * if (result.date < tjd_et) { throw new Error(result.error); }
  * console.log(`Date: ${result.date}`); // 2451623.8168811854
  * ```
+ * @group Crossings of the Sun and the Moon
  */
 export function solcross(x2cross: number, tjd_et: number, iflag: number): Cross;
 
@@ -5376,6 +5470,7 @@ export function solcross(x2cross: number, tjd_et: number, iflag: number): Cross;
  * const result = split_deg(175.3105252818041, flags); // Moon 1997-09-30 14:00 UT
  * console.log(`${result.degree} ${result.minute}'${result.second}" sign ${result.sign}`); // 25 18'38" sign 5
  * ```
+ * @group Chart
  */
 export function split_deg(ddeg: number, roundflag: number): SplitDeg;
 
@@ -5403,6 +5498,7 @@ export function split_deg(ddeg: number, roundflag: number): SplitDeg;
  * if (result.flag === constants.ERR) { throw new Error(result.error); }
  * console.log(`E in minutes: ${result.data * 1440}`); // 10.079444482388226
  * ```
+ * @group Time and Delta T
  */
 export function time_equ(tjd_ut: number): TimeEqu;
 
@@ -5442,6 +5538,7 @@ export function time_equ(tjd_ut: number): TimeEqu;
  * const utc = utc_time_zone(1997, 9, 30, 16, 0, 0, 2);
  * console.log(utc.hour, utc.minute); // 14 0
  * ```
+ * @group Time and Delta T
  */
 export function utc_time_zone(iyear: number, imonth: number, iday: number, ihour: number, imin: number, dsec: number, d_timezone: number): DateObject2;
 
@@ -5487,6 +5584,7 @@ export function utc_time_zone(iyear: number, imonth: number, iday: number, ihour
  * console.log(`TT: ${result.data[0]}`); // 2450722.08406463
  * console.log(`UT1: ${result.data[1]}`); // 2450722.0833377214
  * ```
+ * @group Chart
  */
 export function utc_to_jd(iyear: number, imonth: number, iday: number, ihour: number, imin: number, dsec: number, gregflag: number): UtcToJd;
 
@@ -5506,6 +5604,7 @@ export function utc_to_jd(iyear: number, imonth: number, iday: number, ihour: nu
  * ```
  * console.log(version()); // 3.02.00
  * ```
+ * @group Chart
  */
 export function version(): string;
 
@@ -5552,6 +5651,7 @@ export function version(): string;
  * console.log(`limiting magnitude: ${result.data[0]}`); // 0.12057102057780966
  * console.log(`magnitude of Venus: ${result.data[7]}`); // -4.167376175497876
  * ```
+ * @group Rarely needed: phenomena, visibility, heliacal events
  */
 export function vis_limit_mag(tjdut: number, dgeo: [longitude: number, latitude: number, elevation: number], datm: [pressure: number, temperature: number, humidity: number, meteorological_range: number], dobs: [age: number, sellen_ratio: number, optical_type: number, optical_magnification: number, optical_aperture: number, optical_transmission: number], objectname: string, helflag: number): VisLimitMag;
 
@@ -5574,6 +5674,8 @@ export function vis_limit_mag(tjdut: number, dgeo: [longitude: number, latitude:
  * Every module function that uses the state of the library is also a method of the context, with the same parameters
  * and results; the method uses the settings of the context. The functions without state (julday(), revjul(),
  * degnorm(), house_name(), version() etc.) have no method; call them as module functions.  
+ * C functions: `new Context()` calls swe_ctx_new(), the garbage collector swe_ctx_free(); each method calls the C
+ * function with the prefix swe_ctx_ (e.g. `calc_ut()` calls swe_ctx_calc_ut(), `close()` swe_ctx_close()).  
  * ### Memory
  * The context is freed when the object is garbage collected. `close()` closes the files of the context and frees its
  * memory at once; the context stays usable, but its settings are reset, so call `set_ephe_path()` again before
@@ -5598,6 +5700,7 @@ export function vis_limit_mag(tjdut: number, dgeo: [longitude: number, latitude:
  * console.log(`Sun Lahiri: ${a.data[0]}`); // 256.5156960343219
  * console.log(`Sun Raman: ${b.data[0]}`); // 257.96199734770414
  * ```
+ * @group Contexts
  */
 export class Context {
 	/**
@@ -5769,6 +5872,7 @@ export class Context {
 /**
  * Swisseph Constants  
  * Contains aliases and predefined constant values used in the swiss ephemeris
+ * @group Constants
  */
 export const constants: {
 	OK: 0,
@@ -6103,7 +6207,11 @@ export const constants: {
 }
 
 // the whole module is also the default export, as in index.js and index.mjs
-export * as default from "./index.js";
+// (written as a constant, not as "export * as default", so that TypeDoc keeps
+// the functions at the top level; @ignore: no page of its own)
+/** @ignore */
+declare const _default: typeof import("./index.js");
+export default _default;
 
 // all types and interfaces used by the functions above
 export type {

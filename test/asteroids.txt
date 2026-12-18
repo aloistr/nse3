@@ -1,0 +1,6 @@
+Chiron    213.3753
+Pholus    193.3591
+Ceres     330.9436 R
+Pallas    288.6842
+Juno      154.4864
+Vesta      27.9682 R

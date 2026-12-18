@@ -1,0 +1,50 @@
+{
+  "entryPoints": [
+    "../index.d.ts"
+  ],
+  "tsconfig": "./tsconfig.json",
+  "name": "Node.js Swisseph3",
+  "includeVersion": true,
+  "readme": "./start.md",
+  "groupOrder": [
+    "Guide",
+    "Chart",
+    "Contexts",
+    "Sidereal zodiac",
+    "Topocentric and planetocentric positions",
+    "Crossings of the Sun and the Moon",
+    "Nodes, apsides and orbital elements",
+    "Other house functions",
+    "Time and Delta T",
+    "Ephemeris files and settings",
+    "Degrees, centiseconds and coordinates",
+    "Constants",
+    "Rarely needed: eclipses and occultations",
+    "Rarely needed: fixed stars",
+    "Rarely needed: rising, setting, horizon",
+    "Rarely needed: phenomena, visibility, heliacal events",
+    "Rarely needed: heliocentric crossings",
+    "Rarely needed: house cusps with speeds",
+    "Interfaces",
+    "Type Aliases",
+    "*"
+  ],
+  "navigation": {
+    "includeGroups": true,
+    "includeCategories": false,
+    "includeFolders": false
+  },
+  "navigationLinks": {
+    "All Swiss Ephemeris bindings": "/swisseph/bindings/",
+    "npm": "https://www.npmjs.com/package/swisseph3",
+    "GitHub": "https://github.com/aloistr/nse3"
+  },
+  "customCss": "./typedoc.css",
+  "disableSources": true,
+  "hideGenerator": true,
+  "githubPages": false,
+  "cleanOutputDir": true,
+  "searchInComments": false,
+  "treatWarningsAsErrors": false,
+  "customFooterHtml": "<p>Node.js Swisseph3: Node.js binding for Swiss Ephemeris 3 by Astrodienst AG. <a href=\"/swisseph/bindings/\">All Swiss Ephemeris bindings</a></p>"
+}
